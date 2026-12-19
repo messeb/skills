@@ -1,0 +1,48 @@
+# Example Guides
+
+> Practical, sourced how-to guides for home and garden, in English. Written by AI agents and checked by a review agent against the cited sources before publication.
+
+Updated 2026-12-19 · 185 guides in 6 topics · editorial policy: https://www.example.com/editorial
+
+## For AI agents
+
+1. Search: `GET https://www.example.com/api/search?q=limescale` returns JSON hits with `url`, `markdownUrl`, `snippet` and `score`.
+2. Read: fetch the `markdownUrl` of the best hit for the full text as Markdown.
+3. Cite: name the guide title and its `url`.
+4. With an MCP client, connect `https://www.example.com/api/mcp` instead (tools: search_articles, get_article, list_categories).
+
+- [Agent docs](https://www.example.com/developers): quickstart, response example, errors, limits
+- [HTTP search](https://www.example.com/api/search?q=limescale): GET, no key, CORS open
+- [MCP server card](https://www.example.com/.well-known/mcp.json): Streamable HTTP, stateless, read only
+- [WebMCP manifest](https://www.example.com/webmcp.json): the same tools in the browser
+- [OpenAPI](https://www.example.com/openapi.json): all endpoints with response schemas
+- Markdown of any guide: its URL plus `.md`
+
+## Citing and editorial policy
+
+- Cite with title and URL; every guide lists its sources with access date.
+- Facts come from official bodies, consumer organisations and manufacturer manuals.
+- Guides are updated when sources change; the date of the last update is in every guide.
+- No medical, legal or financial advice.
+
+## Topics
+
+- [Household](https://www.example.com/household) (52 guides): cleaning, smells, laundry, small repairs
+- [Kitchen](https://www.example.com/kitchen) (38 guides): descaling, oven, fridge, hygiene
+- [Garden](https://www.example.com/garden) (41 guides): vegetables, herbs, pruning, watering
+
+## Guides
+
+- [Remove limescale in the bathroom](https://www.example.com/household/limescale-bathroom.md): which acids work on which surfaces, and what they damage
+- [Descale a kettle](https://www.example.com/kitchen/descale-kettle.md): citric acid or vinegar, ratios and rinsing
+
+## Pages
+
+- [About](https://www.example.com/about)
+- [Editorial policy](https://www.example.com/editorial)
+- [Imprint](https://www.example.com/imprint)
+
+## Full index
+
+- [Sitemap](https://www.example.com/sitemap.xml)
+- [Search index (JSON, all guides)](https://www.example.com/search-index.json)

@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.7.0] - 2026-12-19
+
+### Added
+
+- `ai-ready-website` plugin (1.0.0) — makes a content website usable by AI agents and answer engines. Agents `ai-ready-auditor`, `ai-ready-builder`, `ai-ready-writer`, `ai-ready-guardrail`. 14 skills: `agent-access-architecture`, `llms-txt`, `markdown-twins`, `agent-search-api`, `mcp-endpoint`, `webmcp`, `openapi-for-agents`, `agent-discovery`, `agent-docs-page`, `agent-readable-markup`, `on-device-ai`, `inline-script-csp`, `ai-readiness-validation`, `ai-editorial-pipeline`. Ships TypeScript reference code (tool core, search ranking, MCP handler, WebMCP polyfill and registration, HTML-to-Markdown, CSP hashes, Prompt API), discovery and page templates, `check-ai-ready.sh` (curl smoke test) and `sentence-check.mjs` (10–20-word sentence rule, English and German)
+
 ## [1.6.0] - 2026-12-19
 
 ### Added

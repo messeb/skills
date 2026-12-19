@@ -69,6 +69,12 @@
       "description": "Adds four unattended agents (planner, coder, reviewer, janitor) and 14 skills for an AI-native ticket-to-merge loop on Jira, GitHub Issues or Notion \u2014 intent and spec artifacts, contract-first implementation, skeptical review, closing-the-loop monitoring, metrics and harness tuning.",
       "source": "./plugins/agentic-coding",
       "version": "1.3.0"
+    },
+    {
+      "name": "ai-ready-website",
+      "description": "Adds skills and agents that make a content website usable by AI agents and answer engines: llms.txt, Markdown twins, one shared read-only tool core served as MCP, WebMCP and plain HTTP search, OpenAPI and discovery files, agent-readable markup, on-device AI, CSP for inline scripts, validation with Lighthouse and scanners, and an AI editorial pipeline with a guardrail.",
+      "source": "./plugins/ai-ready-website",
+      "version": "1.0.0"
     }
   ]
 }

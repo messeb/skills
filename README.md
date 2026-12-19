@@ -455,6 +455,46 @@ Humans stay at two gates: accepting the spec (`Needs Approval → Todo`) and any
 
 ---
 
+### `ai-ready-website`
+
+Skills and agents that make a **content website usable by AI agents and answer engines**: one shared, read-only tool core served as MCP, WebMCP and plain HTTP search, clean Markdown per page, `llms.txt` and discovery files that point agents to the fastest access, agent-readable markup, and an AI editorial pipeline whose drafts only a guardrail agent can publish. Reference code (TypeScript), templates and a curl smoke test ship with the skills.
+
+#### Installation
+
+```bash
+/plugin install ai-ready-website@messeb
+```
+
+#### Agents
+
+| Agent | Description |
+| ------- | ------------- |
+| `ai-ready-auditor` | Profiles the site, runs the smoke test against production, applies every skill as a lens, sorts scanner and AI-reviewer reports into defects, heuristics, opinions and errors, and reports severity-ranked findings with evidence and offered fixes |
+| `ai-ready-builder` | Plans the missing layers in build order, gets one approval for the plan, builds and tests each layer with the skills' reference code, verifies locally and hands over the production smoke-test command |
+| `ai-ready-writer` | Drafts one sourced article within a writer profile: research first, every fact from a page opened in the session, attribution, sentence and content checks, hand-over with a claim-to-source list; never publishes |
+| `ai-ready-guardrail` | Opens every source, runs the checklist (domain, sources, safety, honesty, format incl. sentence rule, images, commercial elements, build) and alone sets `draft: false` and the quality score on pass |
+
+#### Skills
+
+| Category | Skill | Description |
+| ---------- | ------- | ------------- |
+| Architecture | `agent-access-architecture` | The access layers, one pure tool core with injected I/O, one manifest as source of truth, build order, which access an agent should pick, read-only scope; ships `references/tool-core.ts` |
+| Content access | `llms-txt` | Agent section first, citation policy, topics with counts, Markdown links, full-index section, `charset=utf-8`, build tests; ships a template |
+| Content access | `markdown-twins` | `<page>.md` converted from the built HTML, noise removed, links absolute, `text/markdown; charset=utf-8`, alternate links; ships `references/html-to-markdown.ts` |
+| Tools | `agent-search-api` | `GET /api/search` with `total`, `partial`, `score`, `400` errors with a next step, and ranking for question-style queries (stopwords per language, inside-word matches, partial fallback); ships `references/search.ts` |
+| Tools | `mcp-endpoint` | Stateless Streamable HTTP MCP server, version negotiation, tool errors as results, body limit, CORS, server card, tests; ships `references/mcp-handler.ts` |
+| Tools | `webmcp` | Inline manifest, registration before `DOMContentLoaded`, lazy tool code, writable polyfill, late model contexts, declarative form tools without auto-submitting personal data; ships polyfill and registration code |
+| Description | `openapi-for-agents` | OpenAPI 3.1 generated from the manifest, full response schemas with `required`, error schema, real examples, contract test |
+| Description | `agent-discovery` | MCP server card, ARD with representative queries, RFC 9727 API catalog, WebMCP well-known path, `Agentmap:` in `robots.txt`, link and header wiring; ships templates and `_headers` |
+| Description | `agent-docs-page` | Question-headed docs page: quickstart, real response, access choice, curl with copy buttons, errors and limits, accessible tables; ships a page template |
+| Markup | `agent-readable-markup` | JSON-LD as one block per node, content density and HTML weight, stripping hydration markers, structure answer engines quote, when to stop chasing a score |
+| Browser | `on-device-ai` | Prompt API as progressive enhancement: availability without downloads, tiny loader, session clones, `responseConstraint`, output checked against site data; ships `references/prompt-api.ts` |
+| Browser | `inline-script-csp` | Build-time sha256 hashes for executable inline scripts, data scripts skipped, no `unsafe-inline`; ships `references/csp-hashes.ts` |
+| Quality | `ai-readiness-validation` | Curl smoke test, local Lighthouse with agentic audits and no public uploads, WebMCP in a real browser, private scanner runs, sorting report findings; ships `scripts/check-ai-ready.sh` |
+| Content | `ai-editorial-pipeline` | Writer and guardrail roles, sourcing rules, attribution check, 10–20-word sentence rule with hook sentences, quality score, visible AI authorship, retrospectives; ships `scripts/sentence-check.mjs`, a rule book and a writer profile template |
+
+Every skill follows the same shape: when to use it and when not to, the method, an anti-pattern table, and a checklist. Facts that change quickly (WebMCP API, MCP protocol versions, ARD and server card schemas, Lighthouse audits, Prompt API) are dated in the skill and come with a pointer to the current spec.
+
 ---
 
 ## Usage with Coding CLI
@@ -479,6 +519,8 @@ Invoke any skill by its name as a slash command inside a Claude Code session:
 /go-developer:testing
 /agentic-coding:workflow-config
 /agentic-coding:review-pr
+/ai-ready-website:llms-txt
+/ai-ready-website:mcp-endpoint
 ```
 
 Claude will execute the skill's instructions against your current working directory.

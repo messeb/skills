@@ -1,0 +1,11 @@
+{
+  "name": "ai-ready-website",
+  "description": "Adds skills and agents that make a content website usable by AI agents and answer engines: llms.txt, Markdown twins, one shared read-only tool core served as MCP, WebMCP and plain HTTP search, OpenAPI and discovery files, agent-readable markup, on-device AI, CSP for inline scripts, validation with Lighthouse and scanners, and an AI editorial pipeline with a guardrail.",
+  "version": "1.0.0",
+  "agents": [
+    "./agents/ai-ready-auditor.md",
+    "./agents/ai-ready-builder.md",
+    "./agents/ai-ready-writer.md",
+    "./agents/ai-ready-guardrail.md"
+  ]
+}

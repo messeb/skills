@@ -93,6 +93,7 @@ Plugin, skill and agent names are kebab-case. Cross-references between skills us
 | `git-code-analyzer` | `git-code-analyzer` | 4 | Repository analysis from git and gh data: activity, ownership, PR collaboration, impact |
 | `notion-summarizer` | `notion-summarizer` | 5 | Long sources into structured Notion summaries with flashcards |
 | `agentic-coding` | `agentic-planner`, `agentic-coder`, `agentic-reviewer`, `agentic-janitor` | 14 | Unattended AI-native ticket-to-merge loop on Jira, GitHub Issues or Notion; repo-agnostic via `WORKFLOW.md`, `CLAUDE.md`, `AGENTS.md`, `REVIEW.md`; ships artifact templates |
+| `ai-ready-website` | `ai-ready-auditor`, `ai-ready-builder`, `ai-ready-writer`, `ai-ready-guardrail` | 14 | Content websites for AI agents: llms.txt, Markdown twins, one read-only tool core served as MCP, WebMCP and HTTP search, discovery files, OpenAPI, agent-readable markup, validation, AI editorial pipeline with guardrail; ships reference code, templates and scripts |
 
 The `general-developer` skills (`testing`, `security`, `solid`, ...) and the stack plugins are also consumed by `agentic-coding` at runtime: its agents detect the repo's stack and load the matching skills as construction rules and review lenses.
 

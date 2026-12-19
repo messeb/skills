@@ -1,0 +1,5 @@
+# Append to robots.txt. Keep /api/ crawlable; API responses send X-Robots-Tag: noindex.
+# Repeat any Disallow lines in every User-agent group: a crawler follows only its most specific group.
+
+Sitemap: https://www.example.com/sitemap.xml
+Agentmap: https://www.example.com/.well-known/ard.json

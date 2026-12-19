@@ -1,0 +1,14 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://www.example.com/api/search",
+      "service-desc": [{ "href": "https://www.example.com/openapi.json", "type": "application/openapi+json" }],
+      "service-doc": [{ "href": "https://www.example.com/developers", "type": "text/html" }]
+    },
+    {
+      "anchor": "https://www.example.com/api/mcp",
+      "service-desc": [{ "href": "https://www.example.com/.well-known/mcp.json", "type": "application/json" }],
+      "service-doc": [{ "href": "https://www.example.com/developers", "type": "text/html" }]
+    }
+  ]
+}

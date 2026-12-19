@@ -1,0 +1,36 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Example Guides",
+    "identifier": "https://www.example.com/",
+    "documentationUrl": "https://www.example.com/llms.txt"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:www.example.com:site:webmcp",
+      "displayName": "Guide tools in the browser",
+      "description": "WebMCP tools to search and read guides on the open page.",
+      "type": "application/webmcp+json",
+      "url": "https://www.example.com/webmcp.json",
+      "representativeQueries": ["How do I remove limescale?", "Descale a kettle", "When to prune tomatoes"],
+      "capabilities": ["search_articles", "get_article", "list_categories"]
+    },
+    {
+      "identifier": "urn:air:www.example.com:site:mcp",
+      "displayName": "Guide search over MCP",
+      "description": "Stateless MCP server with the same read-only tools.",
+      "type": "application/mcp-server-card+json",
+      "url": "https://www.example.com/.well-known/mcp.json",
+      "representativeQueries": ["How do I remove limescale?", "Clean an oven without chemicals"],
+      "capabilities": ["search_articles", "get_article", "list_categories"]
+    },
+    {
+      "identifier": "urn:air:www.example.com:site:search-index",
+      "displayName": "Search index",
+      "description": "All guides as one JSON file: title, URL, description, topic, text, date.",
+      "type": "application/json",
+      "url": "https://www.example.com/search-index.json",
+      "representativeQueries": ["All kitchen guides", "Guides updated this month"]
+    }
+  ]
+}
