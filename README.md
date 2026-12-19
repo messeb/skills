@@ -50,7 +50,7 @@ Language-agnostic software engineering principles applicable to any codebase and
 
 | Skill | Description |
 | ------- | ------------- |
-| `github-repo` | Sets up, audits, or syncs all GitHub repository files (README, LICENSE, community files, templates, and more) |
+| `github-repo` | Sets up, audits, or syncs all GitHub repository files (README, LICENSE, community files, CI workflow, Dependabot, social preview image, and more) from templates, always with the latest action and runtime versions |
 | `dry` | Don't Repeat Yourself — identifies knowledge duplication |
 | `die` | Duplication Is Evil — detects structural and logical duplication by failure mode |
 | `kiss` | Keep It Simple — flags over-engineering and unnecessary complexity |

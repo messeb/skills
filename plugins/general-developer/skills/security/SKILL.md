@@ -1099,36 +1099,27 @@ poetry lock
 
 **✅ Dependabot Configuration (.github/dependabot.yml):**
 
-Always group updates into exactly three PR types — all minor+patch together, all majors together, all GitHub Actions together — never one PR per dependency. Every group must use `patterns: ["*"]`; any dependency not matched by a group falls back to its own PR. The full template and the grouping anti-patterns live in `general-developer:github-repo`; the shape per ecosystem:
+Keep Dependabot to at most one open PR: all ecosystems and all update types join a single `multi-ecosystem-groups` entry. Dependabot security updates ignore that group and open extra PRs, so keep them off in the repository settings, keep Dependabot **alerts** on, and act on urgent alerts by hand instead of waiting for the weekly PR. The settings commands, trade-offs and anti-patterns live in `general-developer:github-repo`; the shape:
 
 ```yaml
 version: 2
-updates:
-  - package-ecosystem: "npm"        # repeat per ecosystem, always with groups
-    directory: "/"
+
+multi-ecosystem-groups:
+  all-dependencies:
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 5
-    groups:
-      minor-and-patch:
-        applies-to: version-updates
-        patterns: ["*"]
-        update-types: ["minor", "patch"]
-      major:
-        applies-to: version-updates
-        patterns: ["*"]
-        update-types: ["major"]
-      security:
-        applies-to: security-updates
-        patterns: ["*"]
+    open-pull-requests-limit: 1
+
+updates:
+  - package-ecosystem: "npm"        # repeat per ecosystem, always in the group
+    directory: "/"
+    patterns: ["*"]
+    multi-ecosystem-group: "all-dependencies"
 
   - package-ecosystem: "github-actions"
     directory: "/"
-    schedule:
-      interval: "weekly"
-    groups:
-      actions:
-        patterns: ["*"]
+    patterns: ["*"]
+    multi-ecosystem-group: "all-dependencies"
 ```
 
 ---

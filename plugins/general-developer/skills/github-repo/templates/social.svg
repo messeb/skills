@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1280" viewBox="0 0 2560 1280" font-family="'DejaVu Sans', Verdana, sans-serif">
+  <!-- Canvas 2560x1280. All content stays inside x 130-2490, y 200-1090. -->
+  <rect width="2560" height="1280" fill="#161B22"/>
+  <rect width="30" height="1280" fill="#E2001A"/>
+
+  <!-- Text column: x 160-1400 -->
+  <g font-size="112" font-weight="700">
+    <text x="160" y="406" fill="#FFFFFF">Project Title</text>
+    <text x="160" y="540" fill="#E2001A">Second Line</text>
+  </g>
+  <g font-size="48">
+    <text x="160" y="690" fill="#C9D1D9">What the project does, in one</text>
+    <text x="160" y="752" fill="#C9D1D9">sentence over at most two lines.</text>
+    <text x="160" y="836" fill="#9AA4B2">Key fact · second key fact</text>
+  </g>
+  <text x="160" y="971" font-size="36" fill="#9AA4B2">github.com/owner/repo</text>
+
+  <!-- Illustration: x 1550-2390, y 205-1075 (840x870).
+       Placeholder: replace with a motif that shows what this repo does. -->
+  <g transform="translate(1550 205)">
+    <g stroke="#C9D1D9" stroke-width="5">
+      <path d="M420 435 150 190M420 435 690 170M420 435 130 660M420 435 710 690M420 435 430 790" fill="none"/>
+      <g fill="#2A3038">
+        <circle cx="150" cy="190" r="70"/>
+        <circle cx="690" cy="170" r="90"/>
+        <circle cx="130" cy="660" r="85"/>
+        <circle cx="710" cy="690" r="75"/>
+        <circle cx="430" cy="790" r="60"/>
+      </g>
+      <circle cx="420" cy="435" r="140" fill="#E2001A"/>
+    </g>
+  </g>
+</svg>

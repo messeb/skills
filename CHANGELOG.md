@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.4.0] - 2026-12-19
+
+### Added
+
+- `general-developer:github-repo` — social preview image: creates `docs/social.svg` and `docs/social.png` (2560×1280) with title and description on the left and a repo-specific illustration on the right, all content inside a safe area of x 130–2490, y 200–1090. Ships `templates/social.svg`; covered by setup, audit and sync modes
+- `general-developer:github-repo` — `.github/workflows/ci.yml` template, `scripts/latest-action-ref.sh` (prints a ref that exists for any GitHub Action: floating major if published, otherwise the full version) and `references/latest-versions.md` with release links for actions by tech stack, runtimes, packages and document formats
+
+### Changed
+
+- `general-developer:github-repo` and `general-developer:security` — Dependabot is now limited to at most one open PR instead of three grouped PR types per ecosystem: the `dependabot.yml` templates put every ecosystem and update type into a single `multi-ecosystem-groups` entry with `open-pull-requests-limit: 1`. Dependabot security updates are kept off because they bypass the group (alerts stay on; existing repos need user confirmation). The audit check and anti-pattern table match the new rule, and the unsupported `reviewers` key is gone from the template
+- `general-developer:github-repo` — `SKILL.md` reduced from about 1,100 to under 200 lines: every file body is now a real file under `templates/`, details on Dependabot and the social image moved to `references/`. Hardcoded versions replaced by placeholders that are resolved when a file is written; license texts come from the GitHub licenses API
+
 ## [1.3.0] - 2026-10-17
 
 Release 1.3.0 covers this entry and the dated entries below it back to 2026-05-15.

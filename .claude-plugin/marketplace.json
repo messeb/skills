@@ -8,7 +8,7 @@
       "name": "general-developer",
       "description": "Language-agnostic software development principles applicable to all developers",
       "source": "./plugins/general-developer",
-      "version": "1.3.0"
+      "version": "1.4.0"
     },
     {
       "name": "frontend-developer",

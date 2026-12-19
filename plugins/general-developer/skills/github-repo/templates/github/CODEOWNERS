@@ -1,0 +1,8 @@
+# Global owner — reviews all PRs by default
+* @<github-handle>
+
+# Path-specific owners (adapt to project structure)
+/docs/                  @<docs-team-or-handle>
+/src/api/               @<backend-team-or-handle>
+*.md                    @<docs-team-or-handle>
+/.github/workflows/     @<devops-team-or-handle>

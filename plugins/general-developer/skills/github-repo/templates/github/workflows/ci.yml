@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@<ref>
+
+      # Setup action and version input per stack: references/latest-versions.md
+      - uses: <setup-action>@<ref>
+        with:
+          <version-file-input>: <version-file>
+
+      - name: Install
+        run: <install-command>
+
+      - name: Lint
+        run: <lint-command>
+
+      - name: Test
+        run: <test-command>
+
+      - name: Build
+        run: <build-command>

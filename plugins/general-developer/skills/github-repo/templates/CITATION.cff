@@ -1,0 +1,13 @@
+cff-version: <cff-version>
+message: "If you use this software, please cite it as below."
+type: software
+title: "<Project Name>"
+version: "<version>"
+date-released: "<YYYY-MM-DD>"
+authors:
+  - family-names: "<Last>"
+    given-names: "<First>"
+    orcid: "https://orcid.org/<orcid-id>"  # optional
+repository-code: "https://github.com/<owner>/<repo>"
+license: <SPDX-identifier>
+abstract: "<One-sentence description>"

@@ -1,0 +1,35 @@
+# Auto-detect text files and normalize line endings
+* text=auto eol=lf
+
+# Force LF for shell scripts
+*.sh text eol=lf
+
+# Force CRLF for Windows batch files
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary files — prevent diff/merge corruption
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.svg binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.eot binary
+*.zip binary
+*.gz binary
+*.pdf binary
+
+# Linguist — tell GitHub which language to highlight and what to exclude
+# docs/** linguist-documentation
+# vendor/** linguist-vendored
+# *.generated.ts linguist-generated
+
+# Export ignore — exclude from `git archive` downloads
+.github/ export-ignore
+tests/ export-ignore
+.gitignore export-ignore
