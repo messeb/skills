@@ -1,5 +1,5 @@
 ---
-description: Stakeholder interviews — structured and semi-structured 1:1s to surface depth, political context, and tacit knowledge. Covers stakeholder mapping (power/interest, RACI), interview guide design, question types to use and avoid, laddering and probing techniques, note-taking, synthesis across interviews, and Markdown templates for the guide, per-interview notes, and the cross-interview synthesis.
+description: Stakeholder interviews — structured and semi-structured 1:1s to surface depth, political context, and tacit knowledge. Covers stakeholder mapping (power/interest, RACI), interview guide design, question types to use and avoid, laddering and probing techniques, note-taking, synthesis across interviews, and Markdown templates for the guide, per-interview notes, and the cross-interview synthesis. Use when individual knowledge, interests or vetoes are unknown, and before any contested workshop.
 ---
 
 # Stakeholder interviews

@@ -1,5 +1,5 @@
 ---
-description: Glossary and ubiquitous language — build and maintain the shared vocabulary of a bounded context. Covers what qualifies as a term, definition rules, homonyms and synonyms across contexts, harvesting from workshops and code, enforcing the language in code and tests, ownership and review cadence, tooling, and Markdown templates for a per-context glossary and a cross-context translation table.
+description: Glossary and ubiquitous language — build and maintain the shared vocabulary of a bounded context. Covers what qualifies as a term, definition rules, homonyms and synonyms across contexts, harvesting from workshops and code, enforcing the language in code and tests, ownership and review cadence, tooling, and Markdown templates for a per-context glossary and a cross-context translation table. Use when the same word means different things, or before writing any specification.
 ---
 
 # Glossary and ubiquitous language

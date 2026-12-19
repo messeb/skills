@@ -59,7 +59,7 @@ If retention data does not exist, say so and treat establishing it as finding #1
 
 ## Step 3 — Find the constraint
 
-Work **bottom-up**, in this order. Stop at the first stage that fails, because effort above it is largely wasted.
+Work **bottom-up**, in this order. The first stage that fails is the constraint: end the search there, because effort above it is largely wasted, and carry that stage through Steps 4 to 6.
 
 | Order | Check | Failing looks like |
 | ------- | ------- | -------------------- |

@@ -1,5 +1,5 @@
 ---
-description: Go testing — table-driven tests, subtests, testify, mocks with interfaces, integration tests, benchmarks, and test helpers.
+description: Go testing — table-driven tests, subtests, testify, mocks with interfaces, integration tests, benchmarks, and test helpers. Use when writing or reviewing Go tests and benchmarks.
 ---
 
 # Go Testing

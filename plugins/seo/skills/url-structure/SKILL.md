@@ -1,5 +1,5 @@
 ---
-description: URL structure for SEO — slug formatting (lowercase, hyphens, length), trailing-slash policy, depth and hierarchy, query parameters and faceted URLs, host canonicalization (apex vs www, HTTP vs HTTPS), 301 redirect strategy and chains, URL changes during migrations, multi-locale URL patterns, and a validation checklist for auditing existing URL hygiene.
+description: URL structure for SEO — slug formatting (lowercase, hyphens, length), trailing-slash policy, depth and hierarchy, query parameters and faceted URLs, host canonicalization (apex vs www, HTTP vs HTTPS), 301 redirect strategy and chains, URL changes during migrations, multi-locale URL patterns, and a validation checklist for auditing existing URL hygiene. Use when designing URLs, redirects or a migration.
 ---
 
 # URL structure — designing URLs that survive

@@ -1,5 +1,5 @@
 ---
-description: Setting up the Notion structure for a summary — finding the target database or parent page, reading the schema before writing, creating the detail page with every fillable property, cover and icon, the two-column layout with cover image and notes, one subpage per section with titles that carry no chapter number, keeping subpages in source order, and which properties belong to the user and must be left alone.
+description: Setting up the Notion structure for a summary — finding the target database or parent page, reading the schema before writing, creating the detail page with every fillable property, cover and icon, the two-column layout with cover image and notes, one subpage per section with titles that carry no chapter number, keeping subpages in source order, and which properties belong to the user and must be left alone. Use when creating the detail page and subpages for a new summary, or renaming and reordering existing ones.
 ---
 
 <!-- markdownlint-disable MD010 -- hard tabs are required: Notion nests child blocks by tab indentation -->

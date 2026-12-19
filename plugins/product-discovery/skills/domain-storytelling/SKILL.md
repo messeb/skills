@@ -1,5 +1,5 @@
 ---
-description: Domain Storytelling (Hofer/Schwentner) — record concrete work scenarios as pictographic sentences of actors, work objects, and numbered activities. Covers scope selection (AS-IS/TO-BE, coarse/fine, pure/digitalised), the recording session script, notation rules, glossary harvesting, and a Markdown template for stories, sentence lists, and derived requirements.
+description: Domain Storytelling (Hofer/Schwentner) — record concrete work scenarios as pictographic sentences of actors, work objects, and numbered activities. Covers scope selection (AS-IS/TO-BE, coarse/fine, pure/digitalised), the recording session script, notation rules, glossary harvesting, and a Markdown template for stories, sentence lists, and derived requirements. Use when a concrete process must be understood in the words of the people who run it.
 ---
 
 # Domain Storytelling

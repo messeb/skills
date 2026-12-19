@@ -1,5 +1,5 @@
 ---
-description: The sentence-level moves that actually make text readable — one idea per sentence, active voice and naming the actor, verbs instead of nominalisations, concrete over abstract words, cutting filler and hedges, managing sentence rhythm and length variation, keeping connectives that carry logic, terminology consistency, and the difference between simplifying and deleting meaning.
+description: The sentence-level moves that actually make text readable — one idea per sentence, active voice and naming the actor, verbs instead of nominalisations, concrete over abstract words, cutting filler and hedges, managing sentence rhythm and length variation, keeping connectives that carry logic, terminology consistency, and the difference between simplifying and deleting meaning. Use when sentences are long, abstract, passive or padded, in either language.
 ---
 
 # Sentence craft

@@ -1,5 +1,5 @@
 ---
-description: Design Thinking, empathize and define phases — personas and proto-personas, empathy maps, customer journey maps, and problem-statement/POV framing with How Might We questions. Covers when each artifact is worth building, research inputs required, workshop scripts, validation of proto-personas, and Markdown templates for every artifact.
+description: Design Thinking, empathize and define phases — personas and proto-personas, empathy maps, customer journey maps, and problem-statement/POV framing with How Might We questions. Covers when each artifact is worth building, research inputs required, workshop scripts, validation of proto-personas, and Markdown templates for every artifact. Use when the user, their experience or the problem to solve is not yet framed.
 ---
 
 # Design Thinking — empathize and define

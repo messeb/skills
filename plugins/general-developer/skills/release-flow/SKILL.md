@@ -1,5 +1,5 @@
 ---
-description: Git release flow — branch strategy, ticket/branch naming, environment promotion (TEST → QA → UAT → PROD), versioning, tagging, and artifact handling for web, CLI, library, and app projects.
+description: Git release flow — branch strategy, ticket/branch naming, environment promotion (TEST → QA → UAT → PROD), versioning, tagging, and artifact handling for web, CLI, library, and app projects. Use when defining or reviewing how changes move from branch to production.
 ---
 
 # Release Flow

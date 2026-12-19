@@ -1,5 +1,5 @@
 ---
-description: Getting new users — running a channel portfolio, the channel test protocol from cheap probe to scale decision, acquisition metrics and unit economics per channel, attribution and its limits, why cheapest CPA is the wrong optimisation target, channel saturation and diversification risk, and the sequence for finding the one or two channels that will carry growth.
+description: Getting new users — running a channel portfolio, the channel test protocol from cheap probe to scale decision, acquisition metrics and unit economics per channel, attribution and its limits, why cheapest CPA is the wrong optimisation target, channel saturation and diversification risk, and the sequence for finding the one or two channels that will carry growth. Use when choosing, testing or scaling acquisition channels.
 ---
 
 # Acquisition

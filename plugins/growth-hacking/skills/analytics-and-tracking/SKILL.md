@@ -1,5 +1,5 @@
 ---
-description: The measurement stack behind growth experiments — choosing between product analytics, web analytics, warehouse-first and experimentation tools, designing an event taxonomy and tracking plan, identity resolution across anonymous and logged-in users, server-side versus client-side collection, consent-compliant tracking in the EU and what it does to your data, validating that tracking is correct, and the reconciliation discipline that keeps numbers trusted.
+description: The measurement stack behind growth experiments — choosing between product analytics, web analytics, warehouse-first and experimentation tools, designing an event taxonomy and tracking plan, identity resolution across anonymous and logged-in users, server-side versus client-side collection, consent-compliant tracking in the EU and what it does to your data, validating that tracking is correct, and the reconciliation discipline that keeps numbers trusted. Use when choosing analytics tools, writing a tracking plan, or when numbers are not trusted.
 ---
 
 # Analytics and tracking

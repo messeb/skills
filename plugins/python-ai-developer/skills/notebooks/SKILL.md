@@ -1,5 +1,5 @@
 ---
-description: Jupyter notebooks that support a production codebase — kernel setup with uv, the import-from-src rule that prevents divergence, output stripping and reviewable diffs, jupytext pairing, parameterised execution with papermill, notebooks as documentation and as evaluation reports, testing notebooks in CI, secrets and data hygiene, and the notebook-to-module promotion path.
+description: Jupyter notebooks that support a production codebase — kernel setup with uv, the import-from-src rule that prevents divergence, output stripping and reviewable diffs, jupytext pairing, parameterised execution with papermill, notebooks as documentation and as evaluation reports, testing notebooks in CI, secrets and data hygiene, and the notebook-to-module promotion path. Use when a repository contains or is about to gain Jupyter notebooks.
 ---
 
 # Jupyter notebooks

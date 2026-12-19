@@ -1,5 +1,5 @@
 ---
-description: Impact Mapping (Gojko Adzic) — build a Why → Who → How → What mindmap that ties every deliverable to a measurable business goal. Covers writing a testable goal, finding actors, distinguishing impacts from features, deriving minimal deliverables, prioritising and pruning branches, running it as a workshop, tracking outcomes, and a Markdown template for the map and the experiment plan.
+description: Impact Mapping (Gojko Adzic) — build a Why → Who → How → What mindmap that ties every deliverable to a measurable business goal. Covers writing a testable goal, finding actors, distinguishing impacts from features, deriving minimal deliverables, prioritising and pruning branches, running it as a workshop, tracking outcomes, and a Markdown template for the map and the experiment plan. Use when scope grows without a measurable goal behind it.
 ---
 
 # Impact Mapping

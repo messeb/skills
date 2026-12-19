@@ -26,7 +26,7 @@ Run in this order so each stage reuses the previous stage's files in `$OUT`:
 
 Stages 1, 2 and 4 depend on each other's files; the `gh` fetch in stage 3 depends on nothing local, so start it alongside stage 1 and use its output once `ownership.json` exists. Read all four SKILL.md files in one response before starting.
 
-Follow each skill's SKILL.md exactly (read them; do not work from memory). If `gh` is unauthenticated or there is no GitHub remote, skip step 3 and mark the report section "not available" rather than fabricating.
+Run each skill's pipeline as written (read the SKILL.md files; do not work from memory): the commands produce files in formats the next stage parses, so a variation here breaks a later stage. Interpretation of the numbers is where your judgment goes. If `gh` is unauthenticated or there is no GitHub remote, skip step 3 and mark the report section "not available" rather than fabricating.
 
 ## Step 2 — Cross-analysis (the reason this agent exists)
 

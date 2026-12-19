@@ -1,5 +1,5 @@
 ---
-description: Content as a growth channel — the content-driven growth loop, choosing topics by search demand and business value rather than volume, the content formats that earn links and citations, programmatic and user-generated content at scale, distribution as the larger half of the work, repurposing, measuring content against pipeline rather than pageviews, and where the dedicated `seo` plugin takes over.
+description: Content as a growth channel — the content-driven growth loop, choosing topics by search demand and business value rather than volume, the content formats that earn links and citations, programmatic and user-generated content at scale, distribution as the larger half of the work, repurposing, measuring content against pipeline rather than pageviews, and where the dedicated `seo` plugin takes over. Use when planning or measuring content as a growth channel.
 ---
 
 # Content and SEO-driven growth

@@ -1,5 +1,5 @@
 ---
-description: Goal modeling with KAOS and i* — decompose goals into AND/OR refinement trees down to testable requirements and expectations, assign agents, derive obstacles and their resolutions, and model stakeholder dependencies and softgoal contributions to surface conflicts. Includes Markdown + Mermaid templates for goal trees, obstacle analysis, i* dependency models, and a conflict register.
+description: Goal modeling with KAOS and i* — decompose goals into AND/OR refinement trees down to testable requirements and expectations, assign agents, derive obstacles and their resolutions, and model stakeholder dependencies and softgoal contributions to surface conflicts. Includes Markdown + Mermaid templates for goal trees, obstacle analysis, i* dependency models, and a conflict register. Use when goals conflict or nobody can say why a requirement exists.
 ---
 
 # Goal modeling — KAOS and i*

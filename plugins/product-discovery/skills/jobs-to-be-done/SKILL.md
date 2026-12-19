@@ -1,5 +1,5 @@
 ---
-description: Jobs to be Done — frame requirements around the progress a customer is trying to make, not around features. Covers job statements, the four forces of switching, Switch interviews (timeline reconstruction), job maps, outcome statements with the opportunity score, segmentation by job, and Markdown templates for the interview guide, job statement, job map, and outcome/opportunity table.
+description: Jobs to be Done — frame requirements around the progress a customer is trying to make, not around features. Covers job statements, the four forces of switching, Switch interviews (timeline reconstruction), job maps, outcome statements with the opportunity score, segmentation by job, and Markdown templates for the interview guide, job statement, job map, and outcome/opportunity table. Use when adoption or churn is unexplained, or a feature list has no rationale.
 ---
 
 # Jobs to be Done

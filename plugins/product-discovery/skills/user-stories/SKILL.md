@@ -1,5 +1,5 @@
 ---
-description: User stories and acceptance criteria — story formats (role-goal-benefit, job story), the INVEST heuristic, the 3 C's, splitting patterns (SPIDR, workflow steps, business rules, data, interfaces, hamburger method), acceptance criteria styles (Gherkin, rule-based, checklist), Definition of Ready and Done, and Markdown templates for a story, an epic, and a story map.
+description: User stories and acceptance criteria — story formats (role-goal-benefit, job story), the INVEST heuristic, the 3 C's, splitting patterns (SPIDR, workflow steps, business rules, data, interfaces, hamburger method), acceptance criteria styles (Gherkin, rule-based, checklist), Definition of Ready and Done, and Markdown templates for a story, an epic, and a story map. Use when writing, splitting or reviewing backlog items.
 ---
 
 # User stories and acceptance criteria

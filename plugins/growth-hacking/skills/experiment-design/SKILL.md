@@ -1,5 +1,5 @@
 ---
-description: Designing an experiment that produces a trustworthy answer — the growth story card and hypothesis format, choosing one primary metric plus guardrails, minimum detectable effect and sample size, test duration and stopping rules, A/B versus multivariate versus sequential, randomisation and common validity threats (peeking, novelty, sample ratio mismatch, interference), and testing when traffic is too low.
+description: Designing an experiment that produces a trustworthy answer — the growth story card and hypothesis format, choosing one primary metric plus guardrails, minimum detectable effect and sample size, test duration and stopping rules, A/B versus multivariate versus sequential, randomisation and common validity threats (peeking, novelty, sample ratio mismatch, interference), and testing when traffic is too low. Use when designing an A/B test or judging whether a result can be trusted.
 ---
 
 # Experiment design

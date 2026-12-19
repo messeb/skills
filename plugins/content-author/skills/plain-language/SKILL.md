@@ -1,5 +1,5 @@
 ---
-description: Plain language standards and practice — Plain English and ISO 24495-1, the German three-level model of Fachsprache, Einfache Sprache and Leichte Sprache with their distinct rule sets, when each level is legally required, the accessibility obligations behind them (BFSG, BITV, WCAG), how plain language differs from dumbing down, and how to choose and document a level.
+description: Plain language standards and practice — Plain English and ISO 24495-1, the German three-level model of Fachsprache, Einfache Sprache and Leichte Sprache with their distinct rule sets, when each level is legally required, the accessibility obligations behind them (BFSG, BITV, WCAG), how plain language differs from dumbing down, and how to choose and document a level. Use when a text must meet a plain-language level or an accessibility obligation, or when choosing the level for an audience.
 ---
 
 # Plain language (Plain English, Einfache Sprache, Leichte Sprache)

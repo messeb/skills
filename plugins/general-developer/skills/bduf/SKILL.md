@@ -1,5 +1,5 @@
 ---
-description: Big Design Up Front — identify over-designed, under-iterated code and architecture, and distinguish it from appropriate upfront planning.
+description: Big Design Up Front — identify over-designed, under-iterated code and architecture, and distinguish it from appropriate upfront planning. Use when reviewing a design or plan for over-engineering, or deciding how much to design before building.
 ---
 
 # BDUF — Big Design Up Front

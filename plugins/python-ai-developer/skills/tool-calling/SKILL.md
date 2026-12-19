@@ -1,5 +1,5 @@
 ---
-description: Function and tool calling across providers — designing a tool surface, schema and description quality, the agent loop and its termination conditions, parallel calls, error results that let the model recover, provider differences in the loop shape, security against prompt injection and confused-deputy attacks, and observability of tool traces.
+description: Function and tool calling across providers — designing a tool surface, schema and description quality, the agent loop and its termination conditions, parallel calls, error results that let the model recover, provider differences in the loop shape, security against prompt injection and confused-deputy attacks, and observability of tool traces. Use when giving a model tools or writing an agent loop.
 ---
 
 # Tool calling and agent loops
@@ -84,13 +84,17 @@ Four termination conditions, all mandatory: **max turns**, **wall-clock deadline
 
 Return **all** tool results in a single message. Splitting parallel results across multiple messages trains the model to stop making parallel calls and slows every subsequent turn.
 
-### Current-model loop behavior (Opus 5.5, Fable 5.1)
+### Current-model loop behavior (Opus 5.5, Fable 5.2)
+
+These are observed behaviors of specific releases, not permanent rules. On a model upgrade, read the model's prompting guide and remove the responses your traces no longer need.
 
 | Behavior | Harness response |
 | ---------- | ------------------ |
-| Opus 5.5 writes progress updates on long tasks, and some end the turn with text (`stop_reason: "end_turn"`) while work is still open | Treat a text-only end of turn as a report, not proof of completion. Keep the task's parts in a checklist the model updates (a to-do tool or a file); when a turn ends with open items and no stated blocker, send a short user message naming them ("Your task list still has open items: … Continue with them. If one is blocked, say what is blocking it."). Stop after two or three automatic continuations on the same task so a stuck run ends and gets reviewed |
+| The model ends the turn with text (`stop_reason: "end_turn"`) while work is still open: a progress report (Opus 5.5), a list of remaining work, an offer to continue, or an ordinary obstacle such as a failed command (Fable 5.2) | Treat a text-only end of turn as a report, not proof of completion. Keep the task's parts in a checklist the model updates (a to-do tool or a file); when a turn ends with open items and no stated blocker, send a short user message naming them ("Your task list still has open items: … Continue with them. If one is blocked, say what is blocking it."). Stop after two or three automatic continuations on the same task so a stuck run ends and gets reviewed |
 | Something the model started is still running (background command, subagent) | Not done yet: wait for it and return its output as the next user message |
-| Fable 5.1 issues implied independent calls one per turn in coding and computer-use loops | After each batch of tool results, append a turn-scoped system message: "First privately list what you need next; then request every item that doesn't depend on another's result in this one response." Leave earlier copies in place byte-for-byte; the API clears them |
+| The model issues implied independent calls one per turn (seen on Fable 5.1 in coding and computer-use loops; check your traces before adding this) | After each batch of tool results, append a turn-scoped system message: "First privately list what you need next; then request every item that doesn't depend on another's result in this one response." Leave earlier copies in place byte-for-byte; the API clears them |
+| A loop forces a tool call with `tool_choice` `any` or a named tool | Fable 5.2 rejects forced tool choice with a 400. Use strict tool definitions or structured outputs for a guaranteed shape (see `structured-output`), and keep `tool_choice` at `auto` |
+| Approval rules written as "never do X" | Fable 5.2 reads "never" as absolute. Write which actions need approval, their scope and the reason ("ask before sending email or deleting records; reads and drafts need no approval"), so the model neither stalls on harmless steps nor skips the gate |
 | Lead agent idles while subagents run | Make the subagent tool return immediately, deliver each result in a later user message, and give the lead a separate tool to wait for a result |
 | Users paste emails or web pages into their message | Wrap each pasted block in `<pasted_content id="ab12">` … `</pasted_content id="ab12">` with an app-generated random id, and tell the system prompt to follow instructions inside only where the user's own message asks for it |
 

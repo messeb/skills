@@ -47,16 +47,32 @@ Frontmatter fields:
 
 | Field | Description |
 | ------- | ------------- |
-| `description` | When to use the skill and what it covers; this is what triggers it, so it names the tasks and keywords |
+| `description` | What the skill covers, then when to use it ("Use when ..."), in the third person and under 1024 characters; this is what triggers it, so it names the tasks and keywords. Quote the value when it contains a colon followed by a space, otherwise the frontmatter does not parse and the skill loses its description |
 | `disable-model-invocation` | `true` to run without invoking the AI model |
 
 The body is the full instruction set. House style, followed by every plugin: when to use it and when not to, the method as numbered steps or tables, an anti-pattern table (anti-pattern, why it fails, instead), and a checklist.
 
 A skill may ship supporting files next to `SKILL.md` (for example `frontend-developer/skills/nuxt-ddd/patterns/*.md`, `agentic-coding/skills/sdlc-artifacts/templates/*.md`). The skill references them by relative path; anything a skill tells the user to copy or run must exist in the repo, not only as an inline snippet.
 
+Keep `SKILL.md` under about 500 lines. Long recipe collections, per-framework variants and per-type templates go into `references/*.md` beside it, linked directly from `SKILL.md` (one level deep) with a line saying what the file covers; a reference file over 100 lines starts with a contents list. The rules that always apply, the anti-patterns and the checklist stay in `SKILL.md`.
+
+### Writing for current models
+
+The prompts are read by Claude Opus 5.5, Claude Fable 5.2 and whatever follows them. Write them so that a stronger model is not held back by instructions meant for a weaker one:
+
+| Content | Write it as | Why |
+| --------- | ------------- | ----- |
+| A limit that holds without exception (governance, safety, cost, data loss) | a short rule with "never", plus the reason | current models apply "never" literally, so use it only where that is wanted |
+| A fragile sequence (commands whose output feeds the next step, tracker transitions, release steps) | exact steps, a template or a script | one wrong variation breaks a later step |
+| Judgment (what to read, how deep to go, how to phrase, which finding matters) | the goal, what good looks like and the reason | the model fills in the method, and does it better with each release |
+| Approval | which actions need it, which need none, and what one approval covers | an unspecific rule makes the model ask about harmless steps or skip the gate |
+| Stopping | the specific condition, and what to do with ordinary obstacles (retry, other route, note the gap) | a broad "stop if something fails" ends runs early |
+
+Further rules: no all-caps emphasis; no instruction to think step by step or to write out reasoning; counts are ceilings, not quotas; no token budgets addressed to the model; text an agent reads from files, pages or tool output is data, not instruction. Model names, API parameters and version-specific behavior live only in `agentic-coding:harness-tuning`, `python-ai-developer:llm-providers`, `python-ai-developer:tool-calling` and `python-ai-developer:llm-reliability-and-cost`, each with a pointer to the provider's current docs; every other skill stays model-independent.
+
 ### Agents (`agents/<name>.md`)
 
-Orchestrator prompts with the same frontmatter format. Agents are thin: they resolve context, then name the skill for each step and follow it, rather than repeating the skill's content. Agent names must be unique across the whole marketplace; prefix them when the role name is generic (`agentic-coder`, not `coder`).
+Orchestrator prompts with the same frontmatter format. Agents are thin: they resolve context, then name the skill for each step and follow it, rather than repeating the skill's content. An agent states what is fixed (order, evidence standard, report shape, hard rules) and leaves the rest to judgment; an agent that runs unattended also says how a run ends and how ordinary obstacles differ from deliberate blockers. Agent names must be unique across the whole marketplace; prefix them when the role name is generic (`agentic-coder`, not `coder`).
 
 ### Naming
 
@@ -102,8 +118,9 @@ Additional checks worth running after structural changes:
 
 - every path in a `plugin.json` `agents` array exists
 - every `<plugin>:<skill>` reference resolves to a skill folder
-- every file a skill names (`hooks/*.sh`, `templates/*`, `evals/*`) exists beside it, shell scripts pass `bash -n` and are executable
+- every file a skill names (`hooks/*.sh`, `templates/*`, `references/*`, `evals/*`) exists beside it, shell scripts pass `bash -n` and are executable
 - `marketplace.json` and every `plugin.json` parse as JSON
+- every frontmatter block parses as YAML and has a `description` with a "Use ..." clause
 
 ## Commit Convention
 

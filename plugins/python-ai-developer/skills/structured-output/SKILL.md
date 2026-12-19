@@ -1,5 +1,5 @@
 ---
-description: Getting reliable typed data out of a model — native schema-constrained output per provider, Pydantic model design that models actually satisfy, the validate-and-repair loop, handling refusals and truncation, extraction with provenance and confidence, versioning schemas, and testing extraction against a labelled set.
+description: Getting reliable typed data out of a model — native schema-constrained output per provider, Pydantic model design that models actually satisfy, the validate-and-repair loop, handling refusals and truncation, extraction with provenance and confidence, versioning schemas, and testing extraction against a labelled set. Use when a model's answer has to be parsed by code.
 ---
 
 # Structured output

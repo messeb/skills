@@ -1,5 +1,5 @@
 ---
-description: Classical and deep ML in a Python service — choosing ML over an LLM, reproducible training pipelines, scikit-learn Pipelines that prevent leakage, experiment tracking and model registry, serialization and versioning, serving inside FastAPI versus a dedicated server, feature parity between training and serving, monitoring for drift, and retraining triggers.
+description: Classical and deep ML in a Python service — choosing ML over an LLM, reproducible training pipelines, scikit-learn Pipelines that prevent leakage, experiment tracking and model registry, serialization and versioning, serving inside FastAPI versus a dedicated server, feature parity between training and serving, monitoring for drift, and retraining triggers. Use when training, serving or reviewing an ML model inside a Python service.
 ---
 
 # Machine learning components

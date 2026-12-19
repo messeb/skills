@@ -1,5 +1,5 @@
 ---
-description: Growth loops as the replacement for funnel thinking — loop anatomy and the four common types (viral, content, paid, sales), how to model and measure a loop, loop math including k-factor and cycle time, why loops compound where funnels leak, diagnosing a broken loop, the flywheel model, and when a funnel is still the right frame.
+description: Growth loops as the replacement for funnel thinking — loop anatomy and the four common types (viral, content, paid, sales), how to model and measure a loop, loop math including k-factor and cycle time, why loops compound where funnels leak, diagnosing a broken loop, the flywheel model, and when a funnel is still the right frame. Use when designing a compounding growth mechanism or reviewing a funnel-only plan.
 ---
 
 # Growth loops and the flywheel

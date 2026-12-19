@@ -1,5 +1,5 @@
 ---
-description: Questionnaires and surveys — validate at scale what qualitative research surfaced. Covers when a survey is and is not the right tool, sampling and bias, question wording rules, response scales, standard instruments (SUS, UMUX-Lite, NPS, CSAT, importance/satisfaction for opportunity scoring), pilot testing, sample size guidance, analysis, and Markdown templates for the survey plan, instrument, and results report.
+description: Questionnaires and surveys — validate at scale what qualitative research surfaced. Covers when a survey is and is not the right tool, sampling and bias, question wording rules, response scales, standard instruments (SUS, UMUX-Lite, NPS, CSAT, importance/satisfaction for opportunity scoring), pilot testing, sample size guidance, analysis, and Markdown templates for the survey plan, instrument, and results report. Use when a qualitative finding needs to be sized across many people.
 ---
 
 # Questionnaires and surveys

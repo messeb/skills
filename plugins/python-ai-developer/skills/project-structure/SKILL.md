@@ -1,5 +1,5 @@
 ---
-description: Project layout and configuration for Python AI services — src layout, module boundaries that keep provider SDKs at the edge, typed settings with pydantic-settings, secrets handling, structured logging and tracing, ruff and mypy configuration, pytest layout, and the pyproject.toml that ties it together.
+description: Project layout and configuration for Python AI services — src layout, module boundaries that keep provider SDKs at the edge, typed settings with pydantic-settings, secrets handling, structured logging and tracing, ruff and mypy configuration, pytest layout, and the pyproject.toml that ties it together. Use when starting a Python AI service or restructuring one.
 ---
 
 # Project structure and configuration

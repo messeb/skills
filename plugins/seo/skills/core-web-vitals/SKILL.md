@@ -1,5 +1,5 @@
 ---
-description: Core Web Vitals from an SEO ranking perspective — LCP, INP, CLS field thresholds, performance budgets per page type, Lighthouse target scores, Lighthouse CI configuration with assertions, PageSpeed Insights workflow, lab vs field data, the shipping checklist that gates a page from going live, and the anti-patterns that fail Web Vitals at the 75th percentile.
+description: Core Web Vitals from an SEO ranking perspective — LCP, INP, CLS field thresholds, performance budgets per page type, Lighthouse target scores, Lighthouse CI configuration with assertions, PageSpeed Insights workflow, lab vs field data, the shipping checklist that gates a page from going live, and the anti-patterns that fail Web Vitals at the 75th percentile. Use when a page fails LCP, INP or CLS, or when setting Lighthouse budgets and CI gates.
 ---
 
 # Core Web Vitals — the SEO performance gate

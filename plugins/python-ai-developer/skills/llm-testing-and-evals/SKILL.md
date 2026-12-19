@@ -1,5 +1,5 @@
 ---
-description: Testing non-deterministic AI code — the test pyramid for LLM applications, fake clients and recorded fixtures, what to assert when output varies, building a labelled evaluation set, offline metrics and LLM-as-judge with its failure modes, regression gates in CI, canary and A/B in production, and testing OCR and ML components.
+description: Testing non-deterministic AI code — the test pyramid for LLM applications, fake clients and recorded fixtures, what to assert when output varies, building a labelled evaluation set, offline metrics and LLM-as-judge with its failure modes, regression gates in CI, canary and A/B in production, and testing OCR and ML components. Use when testing code that calls a model or building an eval set.
 ---
 
 # Testing and evaluating AI code

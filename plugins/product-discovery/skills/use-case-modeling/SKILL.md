@@ -1,5 +1,5 @@
 ---
-description: Use case modeling (Cockburn) — actor, goal, scope, level, preconditions, main success scenario, extensions and alternative flows. Covers goal levels (summary/user-goal/subfunction), actor identification, writing numbered steps, extension notation, when a use case beats a user story, and Markdown + Mermaid templates including an actor–goal map and a sequence view.
+description: Use case modeling (Cockburn) — actor, goal, scope, level, preconditions, main success scenario, extensions and alternative flows. Covers goal levels (summary/user-goal/subfunction), actor identification, writing numbered steps, extension notation, when a use case beats a user story, and Markdown + Mermaid templates including an actor–goal map and a sequence view. Use when a story keeps losing its alternative and exception paths.
 ---
 
 # Use case modeling

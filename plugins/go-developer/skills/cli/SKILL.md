@@ -1,5 +1,5 @@
 ---
-description: Go CLI development — Cobra commands, Viper config, flags, subcommands, shell completion, and distribution patterns.
+description: Go CLI development — Cobra commands, Viper config, flags, subcommands, shell completion, and distribution patterns. Use when building or reviewing a Go command-line tool.
 ---
 
 # Go CLI Development

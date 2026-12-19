@@ -1,5 +1,5 @@
 ---
-description: Gherkin and Behaviour-Driven Development — Feature/Rule/Scenario/Background/Scenario Outline structure, declarative vs imperative style, the three levels of abstraction, step definition design, data tables and examples, tags and organisation, living documentation, and Markdown templates for a feature file, a scenario catalogue, and the automation decision.
+description: Gherkin and Behaviour-Driven Development — Feature/Rule/Scenario/Background/Scenario Outline structure, declarative vs imperative style, the three levels of abstraction, step definition design, data tables and examples, tags and organisation, living documentation, and Markdown templates for a feature file, a scenario catalogue, and the automation decision. Use when agreed examples should become unambiguous, executable acceptance criteria.
 ---
 
 # Gherkin and BDD

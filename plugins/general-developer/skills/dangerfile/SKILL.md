@@ -1,5 +1,5 @@
 ---
-description: Dangerfile best practices — PR automation, rule authoring, CI integration, actionable messaging, and keeping rules maintainable.
+description: Dangerfile best practices — PR automation, rule authoring, CI integration, actionable messaging, and keeping rules maintainable. Use when adding or reviewing automated pull-request checks with Danger.
 ---
 
 # Dangerfile Best Practices

@@ -1,5 +1,5 @@
 ---
-description: The operating rhythm of a growth team — the experiment cycle from idea to decision, weekly cadence and meeting structure, why learning beats optimizing, deciding between iterate, pivot and kill, never shipping a release untested, handling the emotional cycle of change, and the artefacts that make the process cumulative rather than repetitive.
+description: The operating rhythm of a growth team — the experiment cycle from idea to decision, weekly cadence and meeting structure, why learning beats optimizing, deciding between iterate, pivot and kill, never shipping a release untested, handling the emotional cycle of change, and the artefacts that make the process cumulative rather than repetitive. Use when setting up or repairing the experiment cadence of a team.
 ---
 
 # The growth process

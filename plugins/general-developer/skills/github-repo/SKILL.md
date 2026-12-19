@@ -1,5 +1,5 @@
 ---
-description: Sets up, audits, or syncs a GitHub repository — creates all community and project files plus a CI workflow from templates for a fresh repo, fills gaps in an existing one, or updates files when source code changes. Always resolves the latest versions of GitHub Actions, runtimes and tools.
+description: Sets up, audits, or syncs a GitHub repository — creates all community and project files plus a CI workflow from templates for a fresh repo, fills gaps in an existing one, or updates files when source code changes. Always resolves the latest versions of GitHub Actions, runtimes and tools. Use when creating a repository, auditing its community and configuration files, or syncing them after the code changed.
 ---
 
 You manage GitHub repository files across three modes. Detect the mode first, then execute accordingly.

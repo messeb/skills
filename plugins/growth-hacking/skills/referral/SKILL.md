@@ -1,5 +1,5 @@
 ---
-description: Getting customers to bring customers — the difference between word of mouth, sharing and referral programmes, designing incentives that do not attract fraud, referral programme mechanics and placement, measuring k-factor and cycle time, viral loops built into the product, influencer and creator collaboration, and the disclosure and legal requirements that apply.
+description: Getting customers to bring customers — the difference between word of mouth, sharing and referral programmes, designing incentives that do not attract fraud, referral programme mechanics and placement, measuring k-factor and cycle time, viral loops built into the product, influencer and creator collaboration, and the disclosure and legal requirements that apply. Use when designing or reviewing a referral, sharing or creator programme.
 ---
 
 # Referral and word of mouth

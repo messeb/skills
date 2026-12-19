@@ -1,5 +1,5 @@
 ---
-description: What growth hacking actually is — a definition that survives scrutiny, the five pillars (growth mindset, facts over opinions, customer understanding, channel diversity, optimization), why it is not a startup-only or marketing-only discipline, how it applies to B2B and established companies, what separates a real hack from a gimmick, comparison with adjacent models, and the failure modes that make it dangerous.
+description: What growth hacking actually is — a definition that survives scrutiny, the five pillars (growth mindset, facts over opinions, customer understanding, channel diversity, optimization), why it is not a startup-only or marketing-only discipline, how it applies to B2B and established companies, what separates a real hack from a gimmick, comparison with adjacent models, and the failure modes that make it dangerous. Use when explaining growth hacking, scoping a growth effort, or judging whether a tactic is a hack or a lever.
 ---
 
 # Growth hacking fundamentals

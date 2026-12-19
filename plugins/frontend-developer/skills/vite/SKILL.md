@@ -1,5 +1,5 @@
 ---
-description: Vite configuration best practices — plugins, environment variables, chunking strategy, performance, SSR mode, and build optimization.
+description: Vite configuration best practices — plugins, environment variables, chunking strategy, performance, SSR mode, and build optimization. Use when configuring or debugging a Vite build.
 ---
 
 # Vite Configuration Best Practices

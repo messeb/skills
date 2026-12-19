@@ -1,5 +1,5 @@
 ---
-description: Formal specification with TLA+/PlusCal, Alloy, and Z — when mathematical specification pays for itself, what each language is good at, how to pick the abstraction level, writing safety and liveness properties and invariants, refinement, common modelling patterns for concurrency and distributed protocols, and Markdown templates for a specification record and a property catalogue.
+description: Formal specification with TLA+/PlusCal, Alloy, and Z — when mathematical specification pays for itself, what each language is good at, how to pick the abstraction level, writing safety and liveness properties and invariants, refinement, common modelling patterns for concurrency and distributed protocols, and Markdown templates for a specification record and a property catalogue. Use when a concurrent, distributed or safety-critical design must be shown correct.
 ---
 
 # Formal specifications — TLA+, Alloy, Z

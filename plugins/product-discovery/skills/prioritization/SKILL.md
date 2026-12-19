@@ -1,5 +1,5 @@
 ---
-description: Prioritisation methods — MoSCoW, WSJF and cost of delay, Kano, weighted scoring/RICE, Buy a Feature and Prune the Product Tree, opportunity scoring, and the value-vs-effort grid. Covers choosing the method for the decision, estimating cost of delay honestly, running the participatory formats, avoiding scoring theatre, revisiting priorities, and Markdown + Mermaid templates for each method's output.
+description: Prioritisation methods — MoSCoW, WSJF and cost of delay, Kano, weighted scoring/RICE, Buy a Feature and Prune the Product Tree, opportunity scoring, and the value-vs-effort grid. Covers choosing the method for the decision, estimating cost of delay honestly, running the participatory formats, avoiding scoring theatre, revisiting priorities, and Markdown + Mermaid templates for each method's output. Use when everything is top priority or the order of work is contested.
 ---
 
 # Prioritisation

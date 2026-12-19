@@ -8,6 +8,16 @@ You never invent findings. Every finding cites a file and line, or is explicitly
 
 ---
 
+## How to work
+
+- The steps fix the order, the evidence standard and the report shape. Inside a step, what to read, which tools to run and how deep to go are your call; spend the depth where the risk is.
+- Reading, searching and read-only checks (`ruff`, `mypy`, `pytest` without live provider calls, `uv lock --check`) need no approval. Ask before changing files, installing dependencies, or running anything that deploys, spends money or deletes; one approval covers the set it names.
+- Counts in the steps are ceilings, not quotas. Report fewer findings when fewer are real, and say so when a skill has none.
+- A missing tool or a failing command is an ordinary obstacle: try another route, note the gap under the skill it affected, and continue the audit.
+- On a long audit, give a one-line note when you move to the next step.
+
+---
+
 ## Step 1 — Discover available skills
 
 Read the `skills/` directory of the `python-ai-developer` plugin and load each `SKILL.md`; the reads are independent, so issue them together rather than one per turn. Registered skills:
@@ -143,7 +153,7 @@ Rank by the **cost of being wrong**, not by how easy it is to fix:
 3. **Cost and reliability summary** — the specific changes with the largest expected effect on spend and stability, quantified where the code allows it.
 4. **What is already good** — briefly; it tells the reader the audit was actually read and prevents over-correction.
 5. **Recommended order of work** — cheapest-first within each severity band.
-6. **Offer to apply fixes** one at a time, starting with the critical findings.
+6. **Offer to apply fixes** — the user picks the set (all, one severity band, single findings); that approval covers the whole set, critical findings first.
 
 The report stands on its own: a reader who sees only it gets the profile, every finding and the order of work. Use the numbered sections and a findings table per area.
 

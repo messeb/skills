@@ -1,5 +1,5 @@
 ---
-description: Go concurrency — goroutines, channels, context cancellation, sync primitives, worker pools, and common pitfalls.
+description: Go concurrency — goroutines, channels, context cancellation, sync primitives, worker pools, and common pitfalls. Use when writing or reviewing concurrent Go code, or debugging a leak, race or deadlock.
 ---
 
 # Go Concurrency

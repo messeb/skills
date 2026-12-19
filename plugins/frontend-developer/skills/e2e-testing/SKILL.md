@@ -1,5 +1,5 @@
 ---
-description: End-to-end testing with Playwright — test setup, page objects, user journeys, network interception, CI integration, and flakiness prevention.
+description: End-to-end testing with Playwright — test setup, page objects, user journeys, network interception, CI integration, and flakiness prevention. Use when writing, stabilising or reviewing Playwright end-to-end tests.
 ---
 
 # End-to-End Testing with Playwright

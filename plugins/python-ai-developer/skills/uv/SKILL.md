@@ -1,5 +1,5 @@
 ---
-description: uv as the single Python package and project manager — project init and layout, dependency groups and optional extras, the lockfile and `uv sync --frozen`, a `.python-version` file with the latest final Python release, workspaces for monorepos, `uv run` and `uvx`, PyTorch and CUDA index configuration, Docker and CI usage, and migration from pip/Poetry/Conda. Every Python project uses uv; versions are looked up at the source, never hardcoded.
+description: uv as the single Python package and project manager — project init and layout, dependency groups and optional extras, the lockfile and `uv sync --frozen`, a `.python-version` file with the latest final Python release, workspaces for monorepos, `uv run` and `uvx`, PyTorch and CUDA index configuration, Docker and CI usage, and migration from pip/Poetry/Conda. Every Python project uses uv; versions are looked up at the source, never hardcoded. Use when creating a Python project, adding dependencies, pinning Python or setting up CI.
 ---
 
 # uv

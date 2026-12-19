@@ -1,5 +1,5 @@
 ---
-description: Establishing product-market fit before scaling growth — why acquisition before fit destroys money, measuring fit with retention curves, cohort behaviour, the disappointment survey and qualitative signals, MVPs versus riskiest-assumption tests, time to value and the user experience as the largest growth lever, and what to do when the evidence says you do not have fit.
+description: Establishing product-market fit before scaling growth — why acquisition before fit destroys money, measuring fit with retention curves, cohort behaviour, the disappointment survey and qualitative signals, MVPs versus riskiest-assumption tests, time to value and the user experience as the largest growth lever, and what to do when the evidence says you do not have fit. Use when judging whether a product is ready to scale, or when growth spending does not stick.
 ---
 
 # Product-market fit

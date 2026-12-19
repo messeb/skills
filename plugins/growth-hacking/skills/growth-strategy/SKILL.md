@@ -1,5 +1,5 @@
 ---
-description: Setting the direction before running experiments — the first-mover myth, a lean growth strategy on one page, positioning and branding as growth constraints, competitor and market analysis (ad spend, traffic sources, creative and keyword intelligence), choosing where to compete, and the strategic bets that experiments are meant to test.
+description: Setting the direction before running experiments — the first-mover myth, a lean growth strategy on one page, positioning and branding as growth constraints, competitor and market analysis (ad spend, traffic sources, creative and keyword intelligence), choosing where to compete, and the strategic bets that experiments are meant to test. Use when positioning a product or writing a growth strategy before experiments start.
 ---
 
 # Growth strategy

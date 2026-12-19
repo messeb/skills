@@ -1,5 +1,5 @@
 ---
-description: Requirements traceability — the matrix and the checks that keep goal, requirement, design, code, and test linked in both directions. Covers the trace model and link types, forward/backward/bidirectional tracing, coverage and orphan analysis, impact analysis for changes, tooling and identifier discipline, regulatory expectations, automation from commit and test metadata, and Markdown + Mermaid templates for the matrix, the coverage report, and an impact analysis.
+description: Requirements traceability — the matrix and the checks that keep goal, requirement, design, code, and test linked in both directions. Covers the trace model and link types, forward/backward/bidirectional tracing, coverage and orphan analysis, impact analysis for changes, tooling and identifier discipline, regulatory expectations, automation from commit and test metadata, and Markdown + Mermaid templates for the matrix, the coverage report, and an impact analysis. Use when requirements must be linked to goals and tests, or the impact of a change assessed.
 ---
 
 # Traceability matrix and traceability checks

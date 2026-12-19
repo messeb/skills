@@ -1,5 +1,5 @@
 ---
-description: Principles for evolving the agentic-coding loop itself: every agent, subagent, gate and artifact encodes an assumption about what the model cannot do alone, so components are removed one at a time when a new model lands and added when a task sits beyond what the model does reliably solo. Covers the per-model levers for Claude Opus 5.5 and Claude Fable 5.1 (effort, max_tokens, turn endings, progress notes, tool batching, subagents, history and compaction), context resets with handoff artifacts versus compaction, when the evaluator is worth its cost, sprint-style decomposition, and how to run the removal experiment. Use when a new model is adopted, when the loop feels slow or expensive, or when adding a component.
+description: 'Principles for evolving the agentic-coding loop itself: every agent, subagent, gate and artifact encodes an assumption about what the model cannot do alone, so components are removed one at a time when a new model lands and added when a task sits beyond what the model does reliably solo. Covers the per-model levers for Claude Opus 5.5 and Claude Fable 5.2 (effort, max_tokens, turn endings, constraint wording, progress notes, subagents, tool choice, history and compaction), how limits, fragile sequences and judgment are written differently, context resets with handoff artifacts versus compaction, when the evaluator is worth its cost, sprint-style decomposition, and how to run the removal experiment. Use when a new model is adopted, when the loop feels slow or expensive, or when adding a component.'
 ---
 
 # Harness tuning
@@ -23,21 +23,35 @@ Find the simplest loop that works and add complexity only when a measured gap de
 
 When the assumption no longer holds, the component is overhead: tokens, latency, and a place for errors to enter.
 
-## Model levers: Claude Opus 5.5 and Claude Fable 5.1
+## Model levers: Claude Opus 5.5 and Claude Fable 5.2
 
-The scheduled tasks pick the model and its settings; the prompts in this plugin are written for both. Re-check these levers whenever the model behind a task changes, and log each change like a removal experiment.
+The scheduled tasks pick the model and its settings; the prompts in this plugin are written for both. Re-check these levers whenever the model behind a task changes, and log each change like a removal experiment. For a model newer than these columns, start from its prompting guide and "What's new" page in the Claude docs, not from this table: the direction so far is that each release needs fewer of these levers, not more.
 
-| Lever | Claude Opus 5.5 | Claude Fable 5.1 | In this loop |
+| Lever | Claude Opus 5.5 | Claude Fable 5.2 | In this loop |
 | ------- | ----------------- | ------------------ | -------------- |
-| Effort | default `medium`; matches or beats Opus 5 at `high` on coding | default `high`; `medium` and `low` often hold quality at lower cost | start each task at the model's default, sweep the other levels against loop metrics, keep `xhigh` / `max` for a measured gain; the janitor rarely needs more than `low`. Level names do not mean the same amount of thinking across models |
-| `max_tokens` | thinking always on and counts toward the limit | long deliverables at `xhigh` / `max` think longer first | leave room for thinking plus the reply; 128,000 works for long coder turns |
-| Ending the turn | some progress reports end the turn as text | may describe the next step or ask permission instead of doing it | each agent's "How the run ends" section; in the harness, treat a text-only end of turn as a report, send one message naming the open items, and stop after two or three automatic continuations so a stuck run surfaces |
-| Progress notes | arrive as progress-update `thinking` blocks, empty unless `display: "updates"` | writes fewer notes in long tool chains | set `display: "updates"` so run logs show the notes; trace reading depends on them |
-| Parallel tool calls | batches as asked | may issue implied calls one per turn in coding loops | the agents ask for batching; a harness can append the nudge as a turn-scoped system message |
-| Subagents | paces work to elapsed-time signals | lead finishes sooner when it keeps working while subagents run | give the coder an elapsed-time line against a budget; let subagent tools return immediately where the harness allows |
-| History and compaction | changing `system` or tools mid-run invalidates earlier thinking | thinking blocks are bound to the exact conversation; cache reads are cheaper | append-only history, turn-scoped system messages for reminders; with client compaction, tell the summary to keep constraints, decisions, open items and exact identifiers; try later compaction points |
+| Effort | default `medium`; matches or beats Opus 5 at `high` on coding | default `high`; `medium` and `low` often hold quality at lower cost; "answer directly" prompt lines no longer reduce thinking | start each task at the model's default, sweep the other levels against loop metrics, keep `xhigh` / `max` for a measured gain; the janitor rarely needs more than `low`. Level names do not mean the same amount of thinking across models |
+| `max_tokens` | thinking always on and counts toward the limit | same; up to 128,000 output tokens | leave room for thinking plus the reply; 128,000 works for long coder turns. Do not show the model a token budget in the prompt |
+| Ending the turn | some progress reports end the turn as text | may end with a list of remaining work, an offer to continue, or at an ordinary obstacle | each agent's "How the run ends" section, including the rule that separates ordinary obstacles from deliberate blockers; in the harness, treat a text-only end of turn as a report, send one message naming the open items, and stop after two or three automatic continuations so a stuck run surfaces |
+| Constraint wording | follows rules with their stated scope | reads "never" as absolute and a broad stop condition as a reason to stop | keep "never" for the governance rules that are meant without exception; write the others as the action, its scope and its reason; name the steps that need no approval |
+| Progress notes | arrive as progress-update `thinking` blocks, empty unless `display: "updates"` | same | set `display: "updates"` so run logs show the notes; trace reading depends on them |
+| Parallel tool calls | batches as asked | batches as asked; check your own traces | the agents ask for batching; drop the request from one agent as a removal experiment when traces show it is no longer needed |
+| Subagents | paces work to elapsed-time signals | delegates readily when told to; a standing "use subagents" line multiplies cost | `agentic-coding:implement-ticket` names the three subagents and their briefs; give the coder an elapsed-time line against a budget; let subagent tools return immediately where the harness allows |
+| Tool choice | forced `tool_choice` works | forced `tool_choice` (`any`, `tool`) is rejected | where a harness needs a guaranteed tool call or shape, use strict tool definitions or structured outputs |
+| History and compaction | changing `system` or tools mid-run invalidates earlier thinking | thinking blocks are bound to the exact conversation and are not readable by other models; a changed prefix is a 400 | append-only history, turn-scoped system messages for reminders; with client compaction, tell the summary to keep constraints, decisions, open items and exact identifiers; a fallback to another model starts from `handoff.md`, not from the old history |
 | Reasoning in output | requests to reproduce reasoning in the reply may be refused (`reasoning_extraction`) | same | artifacts ask for decisions and a short why (commit bodies, `plan.md` risks), never for the reasoning itself |
-| Scope | stays close to the request | may fix nearby code or commit more tests than asked | the scope rules in `agentic-coding:implement-ticket` |
+| Scope | stays close to the request | may fix nearby code or commit more tests than asked, more so when told it owns the code | the scope rules in `agentic-coding:implement-ticket`; the agents are not told they own or maintain the repository |
+
+## Constraints and freedom
+
+A prompt in this loop does two jobs, and they are written differently.
+
+| Kind | Written as | Examples here |
+| ------ | ------------ | --------------- |
+| Limit that holds without exception | a short rule under "Hard rules", with "never" | no merge of own PR, no force-push, no weakened test |
+| Fragile sequence | exact steps or a script | branch setup, tracker transitions, the status lifecycle |
+| Judgment | the goal, what good looks like, and the reason | exploring the code, choosing a test, reading an ambiguous ticket |
+
+When a new model lands, the first row stays, the second is re-checked against the tools, and the third is where instructions get shorter. A rule that only compensated for an older model's habit is a component like any other: remove it with the experiment below.
 
 ## Context resets versus compaction
 
@@ -72,6 +86,7 @@ The most reliable tuning signal is reading run logs on realistic tickets: where 
 | Removing the reviewer for speed | Breaks separation of duties | Governance components stay |
 | Planner that specifies implementation details | Errors cascade into every downstream stage | Planner owns deliverables and constraints; coder owns the path |
 | Carrying effort settings over from the previous model | Level names do not map across models; turns get longer or quality drops | Sweep effort per model against loop metrics |
+| Writing every instruction as a "never" rule | The model applies it without exception, also where judgment was wanted | Reserve "never" for governance; give scope and reason elsewhere |
 | Treating every text-only end of turn as done | Unattended runs stop with open work | Continue with the open items, capped at two or three nudges |
 
 ## Checklist
@@ -81,3 +96,4 @@ The most reliable tuning signal is reading run logs on realistic tickets: where 
 - [ ] Decision logged with model and numbers
 - [ ] Governance components untouched
 - [ ] Effort, `max_tokens` and progress-note display set per model and logged
+- [ ] Hard rules limited to what holds without exception; judgment steps state goal and reason

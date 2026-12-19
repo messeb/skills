@@ -1,5 +1,5 @@
 ---
-description: One interface over many LLM providers — a Protocol-based client with normalized message, usage, and error types; adapter structure per provider; a registry and routing policy with fallback; when to build your own layer versus adopting a gateway such as LiteLLM; capability negotiation instead of lowest-common-denominator design; and testing adapters with recorded fixtures.
+description: One interface over many LLM providers — a Protocol-based client with normalized message, usage, and error types; adapter structure per provider; a registry and routing policy with fallback; when to build your own layer versus adopting a gateway such as LiteLLM; capability negotiation instead of lowest-common-denominator design; and testing adapters with recorded fixtures. Use when a service must work with more than one provider or fail over between them.
 ---
 
 # Provider abstraction

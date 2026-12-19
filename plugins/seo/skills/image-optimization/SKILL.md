@@ -1,5 +1,5 @@
 ---
-description: Image optimization for SEO, Core Web Vitals, and social sharing — modern formats (AVIF, WebP) with fallbacks, responsive srcset/sizes, the picture element, intrinsic dimensions to prevent CLS, eager vs lazy loading, fetchpriority for LCP, decoding hints, alt text rules for SEO and a11y, OG image specs for unfurlers, image sitemaps, automation pipelines, and a complete validation checklist.
+description: Image optimization for SEO, Core Web Vitals, and social sharing — modern formats (AVIF, WebP) with fallbacks, responsive srcset/sizes, the picture element, intrinsic dimensions to prevent CLS, eager vs lazy loading, fetchpriority for LCP, decoding hints, alt text rules for SEO and a11y, OG image specs for unfurlers, image sitemaps, automation pipelines, and a complete validation checklist. Use when adding images to a page or when images hurt load time, layout stability or sharing previews.
 ---
 
 # Image optimization — performance, SEO, and social

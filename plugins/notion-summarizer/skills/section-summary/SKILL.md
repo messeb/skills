@@ -1,5 +1,5 @@
 ---
-description: Turning one section of a source into a summary that is mostly bullet lists and tables — extracting key takeaways, choosing between table, list, numbered steps, callout, toggle and code pattern for each piece of content, highlighting what matters, keeping numbers and terms exact, sizing the page, and writing in your own words so the page works for later lookup by people and by agents.
+description: Turning one section of a source into a summary that is mostly bullet lists and tables — extracting key takeaways, choosing between table, list, numbered steps, callout, toggle and code pattern for each piece of content, highlighting what matters, keeping numbers and terms exact, sizing the page, and writing in your own words so the page works for later lookup by people and by agents. Use for every section page of a summary.
 ---
 
 # Section summary

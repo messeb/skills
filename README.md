@@ -541,7 +541,9 @@ skills/
     │   │   └── general-developer.md
     │   └── skills/
     │       ├── dry/SKILL.md
-    │       ├── security/SKILL.md
+    │       ├── security/
+    │       │   ├── SKILL.md              # Rules that always apply, checklist
+    │       │   └── references/*.md       # Long material, loaded on demand
     │       └── ...
     └── frontend-developer/
         ├── .claude-plugin/

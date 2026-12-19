@@ -1,5 +1,5 @@
 ---
-description: OCR and document extraction in Python — choosing between Tesseract, PaddleOCR, docTR, Surya, cloud OCR services, and vision-language models; the preprocessing that determines accuracy; PDF handling (text layer vs raster); layout, tables, and reading order; the OCR-then-LLM pipeline; measuring character and word error rate; performance and cost; and a decision table per document class.
+description: OCR and document extraction in Python — choosing between Tesseract, PaddleOCR, docTR, Surya, cloud OCR services, and vision-language models; the preprocessing that determines accuracy; PDF handling (text layer vs raster); layout, tables, and reading order; the OCR-then-LLM pipeline; measuring character and word error rate; performance and cost; and a decision table per document class. Use when text or structured data must be extracted from scans, PDFs or images.
 ---
 
 # OCR and document extraction

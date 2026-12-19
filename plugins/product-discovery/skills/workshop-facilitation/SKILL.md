@@ -1,5 +1,5 @@
 ---
-description: Facilitated cross-functional workshops and JAD (Joint Application Design) sessions — reach consensus fast with conflicting stakeholders. Covers the JAD role model, workshop design (purpose/outcome/agenda), divergence–convergence structure, decision protocols (dot voting, fist of five, consent, advice process), conflict handling, remote and hybrid setup, and a Markdown template for the agenda and the outcome record.
+description: Facilitated cross-functional workshops and JAD (Joint Application Design) sessions — reach consensus fast with conflicting stakeholders. Covers the JAD role model, workshop design (purpose/outcome/agenda), divergence–convergence structure, decision protocols (dot voting, fist of five, consent, advice process), conflict handling, remote and hybrid setup, and a Markdown template for the agenda and the outcome record. Use when a group has to reach a decision or a shared model in one session.
 ---
 
 # Workshops and JAD sessions

@@ -1,5 +1,5 @@
 ---
-description: Go database access — GORM, sqlc, sqlx, pgx, connection pooling, transactions, migrations, and repository patterns.
+description: Go database access — GORM, sqlc, sqlx, pgx, connection pooling, transactions, migrations, and repository patterns. Use when writing or reviewing database access in Go.
 ---
 
 # Go Database Access

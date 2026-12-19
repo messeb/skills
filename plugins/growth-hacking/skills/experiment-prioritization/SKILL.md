@@ -1,5 +1,5 @@
 ---
-description: Ranking growth ideas — the Impact-Effort Matrix for fast workshop triage, then the ICE, PIE and BRASS scoring models with worked examples, when each fits, calibrating scores so they mean the same thing across people, expected-value ranking from the KPI tree, effort estimation, portfolio balance, and the failure modes that make scoring theatre rather than decision support.
+description: Ranking growth ideas — the Impact-Effort Matrix for fast workshop triage, then the ICE, PIE and BRASS scoring models with worked examples, when each fits, calibrating scores so they mean the same thing across people, expected-value ranking from the KPI tree, effort estimation, portfolio balance, and the failure modes that make scoring theatre rather than decision support. Use when ranking a backlog of growth ideas.
 ---
 
 # Prioritizing experiments

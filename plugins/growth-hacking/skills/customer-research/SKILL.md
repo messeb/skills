@@ -1,5 +1,5 @@
 ---
-description: Understanding customers well enough to grow — finding your first users, interview technique that avoids false positives, segmentation by behaviour and situation rather than demographics, proto-personas versus evidenced personas, jobs and switching forces, the empathy map and journey map as synthesis artefacts, and turning research into testable growth hypotheses.
+description: Understanding customers well enough to grow — finding your first users, interview technique that avoids false positives, segmentation by behaviour and situation rather than demographics, proto-personas versus evidenced personas, jobs and switching forces, the empathy map and journey map as synthesis artefacts, and turning research into testable growth hypotheses. Use when planning interviews, segmenting customers or turning research into hypotheses.
 ---
 
 # Customer research for growth

@@ -1,5 +1,5 @@
 ---
-description: DSPy for programmatic prompting — signatures, modules and composition, optimizers that compile prompts and few-shot demonstrations against a metric, writing metrics that mean something, the train/dev/test discipline that keeps results honest, saving and versioning compiled programs, cost control during optimization, and when DSPy is the wrong tool.
+description: DSPy for programmatic prompting — signatures, modules and composition, optimizers that compile prompts and few-shot demonstrations against a metric, writing metrics that mean something, the train/dev/test discipline that keeps results honest, saving and versioning compiled programs, cost control during optimization, and when DSPy is the wrong tool. Use when prompts should be optimized against a metric, or when reviewing DSPy code.
 ---
 
 # DSPy — programmatic prompting and optimization

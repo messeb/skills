@@ -1,5 +1,5 @@
 ---
-description: Opens or updates the pull request for a verified ticket branch following the repo's PR conventions, replies to review comments on rework, sets the ticket Ready for Review and performs the hand-off to the reviewer as configured (poll or cowork-trigger). Use as the last step of a coder run.
+description: Opens or updates the pull request for a verified ticket branch following the repo's PR conventions, replies to review comments on rework, sets the ticket Ready for Review and performs the hand-off to the reviewer as configured (poll or cowork-trigger). Use as the last step of a coder run. Use after verify-acceptance, when the branch is verified and ready to be delivered.
 ---
 
 # Pull request and hand-off

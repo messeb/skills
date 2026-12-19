@@ -1,5 +1,5 @@
 ---
-description: Structuring text so readers find and use it — front-loading the answer with the inverted pyramid and BLUF, heading hierarchy that works for scanning and screen readers, paragraph and chunking discipline, when to use lists and tables instead of prose, information order for instructions and reference, progressive disclosure, and layout properties that affect reading (line length, typography, alignment).
+description: Structuring text so readers find and use it — front-loading the answer with the inverted pyramid and BLUF, heading hierarchy that works for scanning and screen readers, paragraph and chunking discipline, when to use lists and tables instead of prose, information order for instructions and reference, progressive disclosure, and layout properties that affect reading (line length, typography, alignment). Use when outlining a text or when readers cannot find the answer in an existing one.
 ---
 
 # Text structure and scannability

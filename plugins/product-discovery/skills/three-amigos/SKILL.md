@@ -1,5 +1,5 @@
 ---
-description: Three Amigos sessions — business, development, and testing review a story together before it is built. Covers the three perspectives and the questions each brings, session timing and cadence, the 25-minute format with example mapping, when to add a fourth amigo, remote and distributed adaptations, outputs and their destination, and Markdown templates for the session record.
+description: Three Amigos sessions — business, development, and testing review a story together before it is built. Covers the three perspectives and the questions each brings, session timing and cadence, the 25-minute format with example mapping, when to add a fourth amigo, remote and distributed adaptations, outputs and their destination, and Markdown templates for the session record. Use when a story is about to enter development and needs the business, development and test view.
 ---
 
 # Three Amigos

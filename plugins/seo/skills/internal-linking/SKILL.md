@@ -1,5 +1,5 @@
 ---
-description: Internal linking strategy for SEO and topical authority — site architecture (hub-and-spoke / topic clusters), anchor-text variety, contextual links, link equity flow, orphan detection, breadcrumbs, navigation patterns, related-content blocks, broken-link hygiene, and a validation checklist for auditing a site's link graph.
+description: Internal linking strategy for SEO and topical authority — site architecture (hub-and-spoke / topic clusters), anchor-text variety, contextual links, link equity flow, orphan detection, breadcrumbs, navigation patterns, related-content blocks, broken-link hygiene, and a validation checklist for auditing a site's link graph. Use when planning site architecture or auditing links, orphans and anchor text.
 ---
 
 # Internal linking — site architecture and link equity

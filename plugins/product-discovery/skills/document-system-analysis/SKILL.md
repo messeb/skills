@@ -1,5 +1,5 @@
 ---
-description: Document and system analysis — mine existing specs, regulations, contracts, tickets, logs, databases, and legacy code for requirements. Covers source inventory and trust ranking, regulatory traceability (requirement → clause → test), legacy code archaeology, data and log analysis, contradiction handling, and Markdown templates for the source inventory, requirements register, regulatory traceability matrix, and system findings.
+description: Document and system analysis — mine existing specs, regulations, contracts, tickets, logs, databases, and legacy code for requirements. Covers source inventory and trust ranking, regulatory traceability (requirement → clause → test), legacy code archaeology, data and log analysis, contradiction handling, and Markdown templates for the source inventory, requirements register, regulatory traceability matrix, and system findings. Use in brownfield, regulated or expert-poor settings, before interviews and workshops.
 ---
 
 # Document and system analysis

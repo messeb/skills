@@ -1,5 +1,5 @@
 ---
-description: The committed artifact chain of the AI-native SDLC as used by the agentic-coding loop. Defines intent.md, spec.md, plan.md, REVIEW.md, CLAUDE.md and the lessons file: where they live in the repo, their templates, which stage writes and which reads them, the source-of-truth choice between tracker and repo, and the linkage rule (ticket id in every artifact, commit SHA in every ticket). Use whenever an agent writes or reads one of these files.
+description: 'The committed artifact chain of the AI-native SDLC as used by the agentic-coding loop. Defines intent.md, spec.md, plan.md, REVIEW.md, CLAUDE.md and the lessons file: where they live in the repo, their templates, which stage writes and which reads them, the source-of-truth choice between tracker and repo, and the linkage rule (ticket id in every artifact, commit SHA in every ticket). Use whenever an agent writes or reads one of these files.'
 ---
 
 # SDLC artifacts

@@ -1,5 +1,5 @@
 ---
-description: Process modeling with BPMN and activity diagrams — model flows, handoffs, decisions, exceptions, and irregular paths across roles and organisations. Covers the BPMN subset worth using, pools and lanes, event and gateway types, exception and compensation handling, happy path vs irregular flows, activity diagram alternatives, and Markdown + Mermaid templates including swimlane-style flowcharts and sequence views.
+description: Process modeling with BPMN and activity diagrams — model flows, handoffs, decisions, exceptions, and irregular paths across roles and organisations. Covers the BPMN subset worth using, pools and lanes, event and gateway types, exception and compensation handling, happy path vs irregular flows, activity diagram alternatives, and Markdown + Mermaid templates including swimlane-style flowcharts and sequence views. Use when handoffs, exceptions and irregular paths across roles are undocumented.
 ---
 
 # Process modeling — BPMN and activity diagrams

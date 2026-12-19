@@ -1,5 +1,5 @@
 ---
-description: Backlog refinement and the Definition of Ready and Done — keeping requirements actionable in agile delivery. Covers the refinement funnel and horizons, cadence and timeboxing, what happens in a refinement session, sizing approaches, writing a DoR/DoD that is a checklist rather than a wish list, refinement health metrics, backlog hygiene and pruning, and Markdown templates for the DoR/DoD and a refinement session record.
+description: Backlog refinement and the Definition of Ready and Done — keeping requirements actionable in agile delivery. Covers the refinement funnel and horizons, cadence and timeboxing, what happens in a refinement session, sizing approaches, writing a DoR/DoD that is a checklist rather than a wish list, refinement health metrics, backlog hygiene and pruning, and Markdown templates for the DoR/DoD and a refinement session record. Use when backlog items arrive unready or "done" is disputed.
 ---
 
 # Backlog refinement, Definition of Ready and Definition of Done

@@ -1,5 +1,5 @@
 ---
-description: State machine modeling for entity lifecycles (booking, claim, order, flight status) — states, events, transitions, guards, actions, invariants per state, illegal transitions, timeouts, hierarchical and parallel states, and the transition-table-to-test-case bridge. Includes Markdown + Mermaid stateDiagram-v2 templates and a completeness matrix.
+description: State machine modeling for entity lifecycles (booking, claim, order, flight status) — states, events, transitions, guards, actions, invariants per state, illegal transitions, timeouts, hierarchical and parallel states, and the transition-table-to-test-case bridge. Includes Markdown + Mermaid stateDiagram-v2 templates and a completeness matrix. Use when an entity's status values have grown organically or impossible states occur.
 ---
 
 # State machines

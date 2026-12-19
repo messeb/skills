@@ -1,5 +1,5 @@
 ---
-description: Model checking and simulation — verifying formal and state-based specifications automatically. Covers what a model checker does, TLC/Apalache and the Alloy Analyzer, state explosion and how to fight it, safety vs liveness and fairness, reading and triaging counterexamples, simulation and discrete-event models for non-exhaustive questions, connecting models to implementations via trace validation and property-based tests, CI integration, and Markdown templates for a verification report.
+description: Model checking and simulation — verifying formal and state-based specifications automatically. Covers what a model checker does, TLC/Apalache and the Alloy Analyzer, state explosion and how to fight it, safety vs liveness and fairness, reading and triaging counterexamples, simulation and discrete-event models for non-exhaustive questions, connecting models to implementations via trace validation and property-based tests, CI integration, and Markdown templates for a verification report. Use after a formal or state-based specification exists and must be verified.
 ---
 
 # Model checking and simulation

@@ -1,5 +1,5 @@
 ---
-description: Paid channels run as experiments — account structure and campaign hygiene, the hierarchy of levers (audience, offer, creative, landing page), creative testing at volume, search versus social versus display intent differences, retargeting done proportionately, bidding and budget management, measuring incrementality rather than platform-reported conversions, and the compliance requirements for ad tracking in the EU.
+description: Paid channels run as experiments — account structure and campaign hygiene, the hierarchy of levers (audience, offer, creative, landing page), creative testing at volume, search versus social versus display intent differences, retargeting done proportionately, bidding and budget management, measuring incrementality rather than platform-reported conversions, and the compliance requirements for ad tracking in the EU. Use when planning, structuring or reviewing paid campaigns.
 ---
 
 # Paid acquisition

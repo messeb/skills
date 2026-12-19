@@ -1,5 +1,5 @@
 ---
-description: Loading third-party scripts (analytics, tag managers, A/B test platforms, chat widgets, social embeds, ad/marketing pixels) without wrecking Core Web Vitals — defer/async/idle policies, consent gating, Partytown for off-main-thread execution, allowlist/budget per page type, and an audit checklist for the third-party origins crowding the critical path.
+description: Loading third-party scripts (analytics, tag managers, A/B test platforms, chat widgets, social embeds, ad/marketing pixels) without wrecking Core Web Vitals — defer/async/idle policies, consent gating, Partytown for off-main-thread execution, allowlist/budget per page type, and an audit checklist for the third-party origins crowding the critical path. Use when adding or auditing analytics, tag managers, widgets or pixels.
 ---
 
 # Third-party scripts — keeping them off the critical path

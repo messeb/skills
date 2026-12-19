@@ -1,5 +1,5 @@
 ---
-description: Turning a draft into publishable text — separating writing from editing, the sequence of revision passes from structure down to proofreading, self-editing techniques that work, reading text aloud and other detection methods, testing with real readers, style guide and terminology management, automated checks in CI, review roles, and localisation handover.
+description: Turning a draft into publishable text — separating writing from editing, the sequence of revision passes from structure down to proofreading, self-editing techniques that work, reading text aloud and other detection methods, testing with real readers, style guide and terminology management, automated checks in CI, review roles, and localisation handover. Use when revising a draft, planning review rounds, or setting up style and terminology checks.
 ---
 
 # Editing workflow
@@ -78,7 +78,7 @@ A minimal, cheap protocol:
 
 Signals worth acting on: readers using the search box on a short page (structure failed), skipping the section that contains the answer (heading failed), reading a sentence twice (sentence failed), and asking a question the text answers (findability failed).
 
-Five readers surface most severe problems. For a claim about *how many* people struggle, you need many more (`growth-hacking:usability-testing` if that plugin is installed).
+Five readers surface most severe problems. For a claim about *how many* people struggle, you need many more (`product-discovery:usability-testing` if that plugin is installed).
 
 ---
 

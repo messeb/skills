@@ -1,5 +1,5 @@
 ---
-description: pnpm workspace best practices — catalog, filtering, hoisting rules, lockfile discipline, version management, and monorepo patterns.
+description: pnpm workspace best practices — catalog, filtering, hoisting rules, lockfile discipline, version management, and monorepo patterns. Use when setting up or maintaining a pnpm workspace.
 ---
 
 # pnpm Workspace Best Practices

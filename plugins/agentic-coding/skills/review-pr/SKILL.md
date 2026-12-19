@@ -1,5 +1,5 @@
 ---
-description: Review procedure for bot pull requests in the agentic-coding loop. Runs the review passes from the repo's REVIEW.md (default: bugs, security, compliance against spec.md, plan.md and the acceptance criteria) after reproducing the quality gates and independently verifying every ticked criterion, classifies findings as BLOCKER / SHOULD / NIT, decides between Changes Requested and merge, and feeds repeated mistakes back into CLAUDE.md. Use in every reviewer run.
+description: 'Review procedure for bot pull requests in the agentic-coding loop. Runs the review passes from the repo''s REVIEW.md (default: bugs, security, compliance against spec.md, plan.md and the acceptance criteria) after reproducing the quality gates and independently verifying every ticked criterion, classifies findings as BLOCKER / SHOULD / NIT, decides between Changes Requested and merge, and feeds repeated mistakes back into CLAUDE.md. Use in every reviewer run.'
 ---
 
 # Review a pull request

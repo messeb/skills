@@ -81,7 +81,7 @@ Rules for the loop:
 
 - One section per write. Do not hold several unwritten sections in context.
 - If a write is rejected, read the error, fix the named cause (usually an icon name or malformed tag), and retry once. Nothing is written on a rejected call.
-- If the source cannot be reached for a section, stop the loop, report which sections are done, and ask how to proceed. Do not fill gaps from general knowledge.
+- If a section does not load, try the other read methods in `source-capture` first. Only when none of them works, stop the loop, report which sections are done, and ask how to proceed. Do not fill gaps from general knowledge.
 - Check the first finished page by fetching it once. If it renders correctly, continue without fetching every page.
 
 ---

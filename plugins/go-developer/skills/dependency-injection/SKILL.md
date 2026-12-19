@@ -1,5 +1,5 @@
 ---
-description: Go dependency injection — Wire (compile-time, Google) and Fx (runtime, Uber) for wiring services, repositories, and servers.
+description: Go dependency injection — Wire (compile-time, Google) and Fx (runtime, Uber) for wiring services, repositories, and servers. Use when wiring a Go application's components or choosing between Wire, Fx and manual wiring.
 ---
 
 # Dependency Injection

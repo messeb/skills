@@ -1,5 +1,5 @@
 ---
-description: Contextual inquiry and field observation (Beyer/Holtzblatt) — watch people do the actual work in their own environment to uncover the gap between what they say and what they do. Covers the master/apprentice model, the four principles, session script, artifact and workaround capture, interpretation sessions, work models, and Markdown templates for field notes and synthesis.
+description: Contextual inquiry and field observation (Beyer/Holtzblatt) — watch people do the actual work in their own environment to uncover the gap between what they say and what they do. Covers the master/apprentice model, the four principles, session script, artifact and workaround capture, interpretation sessions, work models, and Markdown templates for field notes and synthesis. Use when what people say about their work and what they do may differ.
 ---
 
 # Contextual inquiry and observation

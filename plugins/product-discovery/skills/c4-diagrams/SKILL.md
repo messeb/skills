@@ -1,5 +1,5 @@
 ---
-description: C4 model diagrams (Simon Brown) — System Context, Container, Component, and Code levels, plus system landscape, deployment, and dynamic views. Covers what belongs at each level, notation and legend rules, abstraction discipline, diagrams-as-code workflow, keeping diagrams current, and Markdown + Mermaid templates (C4 shorthand and flowchart fallback) for each level.
+description: C4 model diagrams (Simon Brown) — System Context, Container, Component, and Code levels, plus system landscape, deployment, and dynamic views. Covers what belongs at each level, notation and legend rules, abstraction discipline, diagrams-as-code workflow, keeping diagrams current, and Markdown + Mermaid templates (C4 shorthand and flowchart fallback) for each level. Use when the system boundary or its building blocks must be drawn and agreed.
 ---
 
 # C4 diagrams

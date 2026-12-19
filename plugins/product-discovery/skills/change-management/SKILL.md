@@ -1,5 +1,5 @@
 ---
-description: Requirements change management and versioning — controlled evolution through change requests, impact analysis, a change control board, and versioned specifications. Covers when change control is justified vs agile re-prioritisation, the change request lifecycle, classifying change types and their sources, emergency changes, versioning schemes for documents and contracts, communication obligations, change metrics, and Markdown + Mermaid templates for a change request and the change log.
+description: Requirements change management and versioning — controlled evolution through change requests, impact analysis, a change control board, and versioned specifications. Covers when change control is justified vs agile re-prioritisation, the change request lifecycle, classifying change types and their sources, emergency changes, versioning schemes for documents and contracts, communication obligations, change metrics, and Markdown + Mermaid templates for a change request and the change log. Use when a committed requirement has to change.
 ---
 
 # Change management and versioning

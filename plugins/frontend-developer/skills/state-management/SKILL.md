@@ -1,5 +1,5 @@
 ---
-description: Frontend state management — choosing between local state, composables, Pinia/Zustand, and server state; patterns for each layer.
+description: Frontend state management — choosing between local state, composables, Pinia/Zustand, and server state; patterns for each layer. Use when deciding where a piece of state lives or reviewing a store.
 ---
 
 # State Management

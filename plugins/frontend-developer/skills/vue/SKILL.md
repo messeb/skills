@@ -1,5 +1,5 @@
 ---
-description: Vue.js best practices — Composition API, composables, reactivity model, component design, performance, and common pitfalls.
+description: Vue.js best practices — Composition API, composables, reactivity model, component design, performance, and common pitfalls. Use when writing or reviewing Vue components and composables.
 ---
 
 # Vue.js Best Practices

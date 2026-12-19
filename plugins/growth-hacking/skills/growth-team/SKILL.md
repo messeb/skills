@@ -1,5 +1,5 @@
 ---
-description: Building and running a growth team — the independent versus embedded model, the roles that make experiments possible, engineering access as the deciding factor, working agreements and decision rights, backlog and knowledge management, ramping a new team, and the organisational conditions that quietly prevent growth work from happening at all.
+description: Building and running a growth team — the independent versus embedded model, the roles that make experiments possible, engineering access as the deciding factor, working agreements and decision rights, backlog and knowledge management, ramping a new team, and the organisational conditions that quietly prevent growth work from happening at all. Use when forming a growth team or resolving its role and decision conflicts.
 ---
 
 # Growth teams

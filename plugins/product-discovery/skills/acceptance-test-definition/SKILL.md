@@ -1,5 +1,5 @@
 ---
-description: Acceptance test definition (ATDD) — agree the tests that prove a requirement before implementation starts. Covers the ATDD cycle, deriving test cases from rules with equivalence partitioning and boundary analysis, decision tables and state-transition coverage, test data strategy, the automation pyramid and layer selection, acceptance criteria for non-functional requirements, entry into the Definition of Done, and Markdown templates for an acceptance test plan and a coverage matrix.
+description: Acceptance test definition (ATDD) — agree the tests that prove a requirement before implementation starts. Covers the ATDD cycle, deriving test cases from rules with equivalence partitioning and boundary analysis, decision tables and state-transition coverage, test data strategy, the automation pyramid and layer selection, acceptance criteria for non-functional requirements, entry into the Definition of Done, and Markdown templates for an acceptance test plan and a coverage matrix. Use when a requirement needs agreed, checkable proof before it is built.
 ---
 
 # Acceptance test definition (ATDD)

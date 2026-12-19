@@ -1,5 +1,5 @@
 ---
-description: Husky pre-commit hooks — setup, hook scripts, lint-staged integration, commit-msg validation, and team best practices.
+description: Husky pre-commit hooks — setup, hook scripts, lint-staged integration, commit-msg validation, and team best practices. Use when adding or fixing git hooks in a JavaScript or TypeScript repository.
 ---
 
 # Husky Pre-Commit Hooks

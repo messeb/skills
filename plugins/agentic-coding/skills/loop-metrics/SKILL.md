@@ -1,5 +1,5 @@
 ---
-description: Measures whether the agentic-coding loop works, from git and PR history only: time to first review, rework rounds per PR, first-pass merge share, plan.md match rate, review comments resolved without a human touching the branch, intent-to-spec and spec-to-merge lead times, and escalations to needs-human. Use for the janitor's weekly report or when tuning WORKFLOW.md limits.
+description: 'Measures whether the agentic-coding loop works, from git and PR history only: time to first review, rework rounds per PR, first-pass merge share, plan.md match rate, review comments resolved without a human touching the branch, intent-to-spec and spec-to-merge lead times, and escalations to needs-human. Use for the janitor''s weekly report or when tuning WORKFLOW.md limits.'
 ---
 
 # Loop metrics

@@ -1,5 +1,5 @@
 ---
-description: Keep It Simple — write code that solves the actual problem directly, without unnecessary abstraction, indirection, or cleverness. Complexity must earn its place.
+description: Keep It Simple — write code that solves the actual problem directly, without unnecessary abstraction, indirection, or cleverness. Complexity must earn its place. Use when a solution looks more complicated than its problem, in design or in review.
 ---
 
 # KISS — Keep It Simple

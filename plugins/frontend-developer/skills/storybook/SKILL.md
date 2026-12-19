@@ -1,5 +1,5 @@
 ---
-description: Storybook setup, story authoring with CSF3, interaction tests, accessibility checks, visual regression testing, and documentation best practices.
+description: Storybook setup, story authoring with CSF3, interaction tests, accessibility checks, visual regression testing, and documentation best practices. Use when setting up Storybook or writing and reviewing stories.
 ---
 
 # Storybook

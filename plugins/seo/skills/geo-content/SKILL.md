@@ -1,5 +1,5 @@
 ---
-description: Generative Engine Optimization (GEO) for article content — how to structure, write, and validate articles so that ChatGPT, Perplexity, Google AI Overviews, Claude, and Gemini will quote, cite, and surface them. Covers content shape, citable facts, schema.org markup, E-E-A-T signals, snippet-ready chunks, and a creation/validation checklist.
+description: Generative Engine Optimization (GEO) for article content — how to structure, write, and validate articles so that ChatGPT, Perplexity, Google AI Overviews, Claude, and Gemini will quote, cite, and surface them. Covers content shape, citable facts, schema.org markup, E-E-A-T signals, snippet-ready chunks, and a creation/validation checklist. Use when writing or auditing articles that should be cited by AI answer engines.
 ---
 
 # GEO content — writing and validating articles for generative engines

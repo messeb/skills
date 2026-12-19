@@ -1,5 +1,5 @@
 ---
-description: Frontend unit testing with Vitest/Jest — component tests, composable tests, AAA structure, mocking, Vue Test Utils, React Testing Library, and coverage patterns.
+description: Frontend unit testing with Vitest/Jest — component tests, composable tests, AAA structure, mocking, Vue Test Utils, React Testing Library, and coverage patterns. Use when writing or reviewing unit tests for components, composables or hooks.
 ---
 
 # Frontend Unit Testing

@@ -1,5 +1,5 @@
 ---
-description: Monetization as a growth lever — choosing a business model (subscription, freemium, marketplace, affiliate, ads, usage-based), pricing and packaging research, the freemium conversion problem, upgrade and expansion mechanics, cross-selling and upselling done well, discount discipline, checkout and payment optimization, and copywriting that sells without deceiving.
+description: Monetization as a growth lever — choosing a business model (subscription, freemium, marketplace, affiliate, ads, usage-based), pricing and packaging research, the freemium conversion problem, upgrade and expansion mechanics, cross-selling and upselling done well, discount discipline, checkout and payment optimization, and copywriting that sells without deceiving. Use when working on pricing, packaging, monetization or checkout.
 ---
 
 # Revenue

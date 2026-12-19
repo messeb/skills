@@ -4,6 +4,32 @@ All notable changes to this project will be documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.6.0] - 2026-12-19
+
+### Added
+
+- Every skill description now ends with a "Use when ..." clause (148 skills), so the model can tell from the description alone when to load a skill
+- `CLAUDE.md` — "Writing for current models": how limits, fragile sequences, judgment, approval and stopping are written so that Claude Opus 5.5, Claude Fable 5.2 and later models are constrained where it matters and free elsewhere; size and `references/` rules for skills
+- `agentic-coding:harness-tuning` — "Constraints and freedom" section, levers for constraint wording and tool choice
+- `agentic-coding:implement-ticket` — "Subagents" section: brief each subagent like a peer, without the expected answer, and state what it costs
+
+### Changed
+
+- Model facts moved from Claude Fable 5.1 to Claude Fable 5.2 in `agentic-coding:harness-tuning`, `agentic-coding:workflow-config`, `python-ai-developer:llm-providers` and `python-ai-developer:tool-calling`: thinking always on, "answer directly" lines no longer reduce thinking, forced `tool_choice` is rejected, "never" is read as absolute, thinking blocks are not readable by other models, turns may end at an ordinary obstacle
+- `agentic-planner`, `agentic-coder`, `agentic-reviewer`, `agentic-janitor` — "follow it exactly" replaced by what is fixed (gates, order, artifacts, limits) and what is the agent's call; ordinary obstacles are worked through, deliberate blockers are recorded; hard rules state why they exist
+- `general-developer`, `go-developer`, `frontend-developer`, `seo`, `python-ai-developer` agents — "How to work" section: judgment inside the steps, which actions need approval and which do not, counts as ceilings, obstacles do not end the audit, one-line progress notes
+- `python-ai-developer` agent — fixes are approved as a set, no longer one at a time
+- `growth-hacking` agent — "stop at the first failing stage" narrowed to the constraint search; the run continues with that stage
+- `product-discovery` and `git-code-analyzer` agents — say which parts of a skill are fixed and where judgment applies
+- `notion-summarizer` agent — tries the other read methods before stopping on an unreachable section
+- Long skills split into `SKILL.md` plus `references/`: `general-developer:security` (1301 to 299 lines), `general-developer:testing` (567 to 200), `seo:structured-data-jsonld` (1135 to 439), `seo:crawl-control` (893 to 309), `seo:html5-microdata` (840 to 475), `seo:meta-tags` (846 to 602), `seo:seo-page-structure` (869 to 723). The content is unchanged; recipes, per-framework and per-page-type material load on demand
+- All plugins: minor version bump
+
+### Fixed
+
+- `content-author:editing-workflow` — referenced `growth-hacking:usability-testing`, which does not exist; now `product-discovery:usability-testing`
+- Eight skills had a frontmatter that did not parse as YAML (an unquoted colon followed by a space in the description), which a strict parser rejects, so the description could be lost: `agentic-coding` `closing-the-loop`, `harness-tuning`, `intent-and-spec`, `loop-metrics`, `review-pr`, `sdlc-artifacts`; `growth-hacking:starting-and-momentum`; `product-discovery:example-mapping`
+
 ## [1.5.0] - 2026-12-19
 
 ### Added

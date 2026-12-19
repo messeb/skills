@@ -1,5 +1,5 @@
 ---
-description: Tell, Don't Ask — tell objects what to do rather than querying their state and making decisions for them. Behavior belongs with the data it operates on.
+description: Tell, Don't Ask — tell objects what to do rather than querying their state and making decisions for them. Behavior belongs with the data it operates on. Use when reviewing code that pulls data out of objects to decide for them.
 ---
 
 # TDA — Tell, Don't Ask

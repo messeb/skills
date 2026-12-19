@@ -1,5 +1,5 @@
 ---
-description: Selects and claims exactly one ticket for the coder agent. Lists Todo tickets, excludes needs-human and no-bot, applies the dependency rule, requires acceptance criteria, claims the first eligible ticket by setting it In Progress and assigning the bot user, and verifies the claim held. Use at the start of a coder run that was not started with a REWORK payload.
+description: Selects and claims exactly one ticket for the coder agent. Lists Todo tickets, excludes needs-human and no-bot, applies the dependency rule, requires acceptance criteria, claims the first eligible ticket by setting it In Progress and assigning the bot user, and verifies the claim held. Use at the start of a coder run that was not started with a REWORK payload. Use at the start of a coder run that was started without a REWORK or CONTINUE payload.
 ---
 
 # Pick a ticket

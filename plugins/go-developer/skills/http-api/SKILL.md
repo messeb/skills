@@ -1,5 +1,5 @@
 ---
-description: Go HTTP API with Gin — server setup, routing, middleware, request binding, JSON responses, error handling, and graceful shutdown.
+description: Go HTTP API with Gin — server setup, routing, middleware, request binding, JSON responses, error handling, and graceful shutdown. Use when building or reviewing an HTTP API in Go.
 ---
 
 # Go HTTP API

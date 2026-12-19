@@ -1,5 +1,5 @@
 ---
-description: User Story Mapping (Jeff Patton) — build the backbone of user activities, arrange stories underneath by necessity, and slice horizontally into releases with a walking skeleton first. Covers the workshop script, narrative flow vs detail axes, slicing strategies, using the map for scope negotiation and progress, keeping it alive, and Markdown + Mermaid templates for the map and the release plan.
+description: User Story Mapping (Jeff Patton) — build the backbone of user activities, arrange stories underneath by necessity, and slice horizontally into releases with a walking skeleton first. Covers the workshop script, narrative flow vs detail axes, slicing strategies, using the map for scope negotiation and progress, keeping it alive, and Markdown + Mermaid templates for the map and the release plan. Use when a flat backlog gives no picture of the whole product or its releases.
 ---
 
 # Story mapping

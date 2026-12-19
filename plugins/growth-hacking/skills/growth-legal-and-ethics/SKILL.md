@@ -1,5 +1,5 @@
 ---
-description: The legal limits of growth tactics in the EU and Germany — GDPR/DSGVO lawful bases, consent and tracking, email marketing under UWG and ePrivacy, cold outreach in B2B, influencer disclosure, sweepstakes and prize draws, price indication and cancellation rules, dark-pattern prohibitions under the DSA, scraping and terms of service, the Abmahnung risk, and an experiment review process that does not block the team.
+description: The legal limits of growth tactics in the EU and Germany — GDPR/DSGVO lawful bases, consent and tracking, email marketing under UWG and ePrivacy, cold outreach in B2B, influencer disclosure, sweepstakes and prize draws, price indication and cancellation rules, dark-pattern prohibitions under the DSA, scraping and terms of service, the Abmahnung risk, and an experiment review process that does not block the team. Use before launching any tactic that touches consent, email, tracking, incentives, reviews or disclosure in the EU or Germany.
 ---
 
 # Legal limits and ethics of growth tactics

@@ -1,5 +1,5 @@
 ---
-description: Making LLM calls dependable and affordable — one retry policy with jitter and Retry-After, rate limiting and concurrency control, timeouts and hedging, prompt caching, model tiering and routing, batch APIs, semantic and exact response caching, per-request and per-tenant budgets with enforcement, cost attribution, and the metrics and alerts that catch a spend regression before the invoice does.
+description: Making LLM calls dependable and affordable — one retry policy with jitter and Retry-After, rate limiting and concurrency control, timeouts and hedging, prompt caching, model tiering and routing, batch APIs, semantic and exact response caching, per-request and per-tenant budgets with enforcement, cost attribution, and the metrics and alerts that catch a spend regression before the invoice does. Use when LLM calls fail, hang, get rate-limited or cost too much.
 ---
 
 # LLM reliability and cost control

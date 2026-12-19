@@ -1,5 +1,5 @@
 ---
-description: Keeping users — measuring retention properly by cohort and frequency, diagnosing churn by stage and cause, onboarding and habit formation, lifecycle and behaviour-triggered messaging, marketing automation design, resurrection campaigns, offboarding and cancellation flows done honestly, loyalty and community, and why retention is the highest-leverage growth work available.
+description: Keeping users — measuring retention properly by cohort and frequency, diagnosing churn by stage and cause, onboarding and habit formation, lifecycle and behaviour-triggered messaging, marketing automation design, resurrection campaigns, offboarding and cancellation flows done honestly, loyalty and community, and why retention is the highest-leverage growth work available. Use when measuring retention, diagnosing churn or designing lifecycle messaging.
 ---
 
 # Retention

@@ -1,5 +1,5 @@
 ---
-description: You Aren't Gonna Need It — implement only what is required now. Every speculative feature has a cost in complexity, maintenance, and misdirection.
+description: You Aren't Gonna Need It — implement only what is required now. Every speculative feature has a cost in complexity, maintenance, and misdirection. Use when a change adds options, layers or extension points nobody has asked for yet.
 ---
 
 # YAGNI — You Aren't Gonna Need It

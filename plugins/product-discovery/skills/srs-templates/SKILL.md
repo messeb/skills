@@ -1,5 +1,5 @@
 ---
-description: Formal software requirements specifications — Volere, IEEE 830, and ISO/IEC/IEEE 29148:2018. Covers when a formal SRS is justified, the structure of each template, the Volere shell and fit criterion, 29148 quality characteristics and required clauses, tailoring and traceability obligations, review and approval, and a Markdown SRS skeleton plus a requirement shell template.
+description: Formal software requirements specifications — Volere, IEEE 830, and ISO/IEC/IEEE 29148:2018. Covers when a formal SRS is justified, the structure of each template, the Volere shell and fit criterion, 29148 quality characteristics and required clauses, tailoring and traceability obligations, review and approval, and a Markdown SRS skeleton plus a requirement shell template. Use when a contract, regulator or supplier handover requires a formal specification.
 ---
 
 # Volere, IEEE 830, and ISO/IEC/IEEE 29148

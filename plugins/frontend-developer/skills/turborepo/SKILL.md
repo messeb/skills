@@ -1,5 +1,5 @@
 ---
-description: Turborepo monorepo setup — workspace structure, turbo.json pipeline configuration, caching strategy, task dependencies, and CI integration.
+description: Turborepo monorepo setup — workspace structure, turbo.json pipeline configuration, caching strategy, task dependencies, and CI integration. Use when setting up or tuning a Turborepo monorepo.
 ---
 
 # Turborepo Monorepo

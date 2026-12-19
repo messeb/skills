@@ -64,6 +64,10 @@ When the ticket has more than `HANDOFF_AFTER_CRITERIA` criteria (default 6), or 
 
 When all criteria are committed, spawn the verifier subagent (`agentic-coding:evaluator-qa`): fresh context, only the ticket, `plan.md` and the run command. It starts the app or service, exercises every behavioral criterion plus the two nearest neighboring flows, and reports findings with location and cause. It fixes nothing. While it runs, draft the PR body and the evidence table skeleton; tick nothing until its report is back. Its BLOCKERs go back into the loop as criteria; then continue with `agentic-coding:verify-acceptance`.
 
+## Subagents
+
+The contract reviewer, the navigator and the verifier each start with an empty context and cost a full run of their own. Brief each one like a peer: the artifacts it needs, the question, what is out of scope. Leave out your own conclusion; a reviewer handed the answer returns it confirmed. Do not spawn further subagents for work you can do with a few tool calls.
+
 ## Scope rules
 
 - Only what the ticket asks. A necessary refactor is allowed when it stays in the files you touch anyway and gets its own commit.

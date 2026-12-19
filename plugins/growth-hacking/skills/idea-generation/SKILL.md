@@ -1,5 +1,5 @@
 ---
-description: Filling the experiment backlog systematically — the nineteen traction channels as a coverage checklist, structured silent ideation (brainwriting 6-3-5, brainswarming, Walt Disney method, Osborn/SCAMPER checklist), mining data and customers for ideas, finding waterholes where your audience already gathers, competitor and adjacent-industry mining, and turning raw ideas into testable candidates.
+description: Filling the experiment backlog systematically — the nineteen traction channels as a coverage checklist, structured silent ideation (brainwriting 6-3-5, brainswarming, Walt Disney method, Osborn/SCAMPER checklist), mining data and customers for ideas, finding waterholes where your audience already gathers, competitor and adjacent-industry mining, and turning raw ideas into testable candidates. Use when the experiment backlog is empty or one-sided.
 ---
 
 # Generating growth ideas

@@ -1,5 +1,5 @@
 ---
-description: Conceptual, logical, and physical data modeling with ER diagrams — entities, attributes, identifiers, relationships and cardinality, weak entities, normalisation to 3NF and deliberate denormalisation, temporal and historisation patterns, soft delete and GDPR erasure, per-context models rather than one enterprise schema, and Markdown + Mermaid erDiagram templates including a glossary and constraint register.
+description: Conceptual, logical, and physical data modeling with ER diagrams — entities, attributes, identifiers, relationships and cardinality, weak entities, normalisation to 3NF and deliberate denormalisation, temporal and historisation patterns, soft delete and GDPR erasure, per-context models rather than one enterprise schema, and Markdown + Mermaid erDiagram templates including a glossary and constraint register. Use when the data of a domain, its identity and its relationships must be agreed.
 ---
 
 # Data models and ER diagrams

@@ -1,5 +1,5 @@
 ---
-description: Frontend performance — Core Web Vitals, bundle analysis, lazy loading, rendering optimization, image optimization, and profiling.
+description: Frontend performance — Core Web Vitals, bundle analysis, lazy loading, rendering optimization, image optimization, and profiling. Use when a page is slow, a bundle is too large, or a performance budget is being set.
 ---
 
 # Frontend Performance

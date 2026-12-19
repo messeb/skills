@@ -1,5 +1,5 @@
 ---
-description: Requirements baselining — immutable, approved snapshots of a requirement set for a release, contract, or audit. Covers what a baseline is and what it contains, entry criteria and the approval process, naming and immutability rules, partial and rolling baselines in agile delivery, the relationship to change control and traceability, audit and evidence obligations, and Markdown templates for a baseline record and a baseline comparison.
+description: Requirements baselining — immutable, approved snapshots of a requirement set for a release, contract, or audit. Covers what a baseline is and what it contains, entry criteria and the approval process, naming and immutability rules, partial and rolling baselines in agile delivery, the relationship to change control and traceability, audit and evidence obligations, and Markdown templates for a baseline record and a baseline comparison. Use when an agreed set of requirements must be frozen and referable.
 ---
 
 # Requirements baselining

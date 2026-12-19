@@ -1,5 +1,5 @@
 ---
-description: Example Mapping (Matt Wynne) — a 25-minute four-colour card session per user story: yellow story, blue rules, green examples, red questions. Covers the session script, splitting signals, the Given/When/Then bridge to BDD, readiness verdicts, and a Markdown template for rules, examples, and open questions.
+description: 'Example Mapping (Matt Wynne) — a 25-minute four-colour card session per user story: yellow story, blue rules, green examples, red questions. Covers the session script, splitting signals, the Given/When/Then bridge to BDD, readiness verdicts, and a Markdown template for rules, examples, and open questions. Use when a single story is vague, oversized or disputed before development.'
 ---
 
 # Example Mapping

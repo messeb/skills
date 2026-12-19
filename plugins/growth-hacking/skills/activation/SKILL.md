@@ -1,5 +1,5 @@
 ---
-description: Turning signups into users who experience value — defining the aha moment from data, onboarding design and time to value, landing page and form optimization, call-to-action and copy testing, usability testing methods, session analysis and behavioural analytics, and the conversion work that compounds because it improves every channel at once.
+description: Turning signups into users who experience value — defining the aha moment from data, onboarding design and time to value, landing page and form optimization, call-to-action and copy testing, usability testing methods, session analysis and behavioural analytics, and the conversion work that compounds because it improves every channel at once. Use when signups do not turn into active users, or when working on onboarding, landing pages and forms.
 ---
 
 # Activation

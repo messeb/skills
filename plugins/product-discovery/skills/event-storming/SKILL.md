@@ -1,5 +1,5 @@
 ---
-description: Event Storming (Brandolini) — run Big Picture, Process Level, and Design Level workshops. Sticky-note grammar (events, commands, actors, policies, read models, external systems, hotspots), facilitation script, timeboxes, remote adaptation, and a Markdown template that captures the wall as a durable artifact including bounded contexts and aggregates.
+description: Event Storming (Brandolini) — run Big Picture, Process Level, and Design Level workshops. Sticky-note grammar (events, commands, actors, policies, read models, external systems, hotspots), facilitation script, timeboxes, remote adaptation, and a Markdown template that captures the wall as a durable artifact including bounded contexts and aggregates. Use when nobody can describe a domain end to end or its boundaries are unknown.
 ---
 
 # Event Storming

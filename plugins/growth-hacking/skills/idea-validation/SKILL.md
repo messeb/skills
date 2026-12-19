@@ -1,5 +1,5 @@
 ---
-description: Testing a product or business idea before building it — the validation ladder from paper prototypes to crowdfunding, landing-page smoke tests, painted-door and fake-door tests with their ethical handling, concierge and Wizard-of-Oz delivery, no-code builds, explainer videos, pre-sales, buy-a-feature exercises, and reading the results honestly including what a smoke test cannot tell you.
+description: Testing a product or business idea before building it — the validation ladder from paper prototypes to crowdfunding, landing-page smoke tests, painted-door and fake-door tests with their ethical handling, concierge and Wizard-of-Oz delivery, no-code builds, explainer videos, pre-sales, buy-a-feature exercises, and reading the results honestly including what a smoke test cannot tell you. Use when an idea should be tested before anything is built.
 ---
 
 # Validating ideas before building

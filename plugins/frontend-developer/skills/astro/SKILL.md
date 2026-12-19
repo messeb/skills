@@ -1,5 +1,5 @@
 ---
-description: Astro best practices — Islands Architecture, component hydration, content collections, rendering modes, performance, and SEO.
+description: Astro best practices — Islands Architecture, component hydration, content collections, rendering modes, performance, and SEO. Use when building, reviewing or auditing an Astro site.
 ---
 
 # Astro Best Practices

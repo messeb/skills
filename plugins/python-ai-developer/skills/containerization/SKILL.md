@@ -1,5 +1,5 @@
 ---
-description: Containerizing Python AI services — multi-stage Dockerfiles with uv, layer caching that survives dependency changes, non-root and security hardening, system dependencies for OCR and ML, GPU images and CUDA, model weights at build versus runtime, image size, Compose for local development with hot reload and remote debugging, health checks, and running API and workers from one image.
+description: Containerizing Python AI services — multi-stage Dockerfiles with uv, layer caching that survives dependency changes, non-root and security hardening, system dependencies for OCR and ML, GPU images and CUDA, model weights at build versus runtime, image size, Compose for local development with hot reload and remote debugging, health checks, and running API and workers from one image. Use when writing or reviewing a Dockerfile or Compose setup for a Python service.
 ---
 
 # Containerization

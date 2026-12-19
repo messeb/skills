@@ -1,5 +1,5 @@
 ---
-description: Usability testing and prototype validation with real users — moderated and unmoderated studies, task design, the think-aloud protocol, participant recruitment and sample size, severity rating of findings, benchmark metrics (task success, time on task, SUS/SEQ), remote and accessibility testing, and Markdown templates for a test plan, a session note sheet, and a findings report.
+description: Usability testing and prototype validation with real users — moderated and unmoderated studies, task design, the think-aloud protocol, participant recruitment and sample size, severity rating of findings, benchmark metrics (task success, time on task, SUS/SEQ), remote and accessibility testing, and Markdown templates for a test plan, a session note sheet, and a findings report. Use when a prototype or product must be tried by real users on real tasks.
 ---
 
 # Usability testing and prototype validation

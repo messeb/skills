@@ -1,5 +1,5 @@
 ---
-description: SOLID principles — five rules for object-oriented design that keep classes focused, extensible without modification, safely substitutable, interface-minimal, and dependency-inverted.
+description: SOLID principles — five rules for object-oriented design that keep classes focused, extensible without modification, safely substitutable, interface-minimal, and dependency-inverted. Use when designing or reviewing classes, interfaces and module dependencies.
 ---
 
 # SOLID Principles

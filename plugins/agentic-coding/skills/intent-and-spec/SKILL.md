@@ -1,5 +1,5 @@
 ---
-description: Turns a raw ticket, idea or incident into the Plan and Design artifacts of the agentic-coding loop: an intent.md in the originator's words and a spec.md with numbered testable requirements, design, acceptance criteria and flagged concerns, written under the organization's brand, security, compliance and UX skills as constraints. Use by the planner agent for tickets in the intake status, or interactively before a ticket enters Todo.
+description: 'Turns a raw ticket, idea or incident into the Plan and Design artifacts of the agentic-coding loop: an intent.md in the originator''s words and a spec.md with numbered testable requirements, design, acceptance criteria and flagged concerns, written under the organization''s brand, security, compliance and UX skills as constraints. Use by the planner agent for tickets in the intake status, or interactively before a ticket enters Todo. Use in every planner run, or when a ticket lacks testable acceptance criteria.'
 ---
 
 # Intent and spec

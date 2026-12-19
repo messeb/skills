@@ -1,5 +1,5 @@
 ---
-description: Run and debug configuration for VS Code and PyCharm — interpreter selection for uv environments, launch configurations for FastAPI, workers, pytest, and scripts, remote debugging into Docker with debugpy, environment and secret handling in IDE configs, breakpoints in async and threaded code, notebook debugging, and the committed-versus-personal split of IDE files.
+description: Run and debug configuration for VS Code and PyCharm — interpreter selection for uv environments, launch configurations for FastAPI, workers, pytest, and scripts, remote debugging into Docker with debugpy, environment and secret handling in IDE configs, breakpoints in async and threaded code, notebook debugging, and the committed-versus-personal split of IDE files. Use when setting up run and debug configurations for a Python project.
 ---
 
 # VS Code and PyCharm setup

@@ -1,5 +1,5 @@
 ---
-description: Conflict analysis, feasibility checks, and risk analysis in discovery — detect contradictory requirements and resolve them with named strategies, run technical/operational/economic/legal/schedule feasibility checks early, and maintain a risk register with pre-mortem, risk storming, assumption mapping, and mitigation owners. Includes Markdown + Mermaid templates for the conflict register, feasibility assessment, risk matrix, and assumption map.
+description: Conflict analysis, feasibility checks, and risk analysis in discovery — detect contradictory requirements and resolve them with named strategies, run technical/operational/economic/legal/schedule feasibility checks early, and maintain a risk register with pre-mortem, risk storming, assumption mapping, and mitigation owners. Includes Markdown + Mermaid templates for the conflict register, feasibility assessment, risk matrix, and assumption map. Use before committing to requirements that may contradict each other, be infeasible or carry unexamined risk.
 ---
 
 # Conflict, feasibility, and risk analysis

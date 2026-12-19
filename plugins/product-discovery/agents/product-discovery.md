@@ -166,7 +166,7 @@ Sequencing rules to enforce:
 
 ## Step 4 — Run the method
 
-Invoke the chosen skill and follow it exactly:
+Invoke the chosen skill and follow its method. Its intake, its template and its rules for evidence are fixed; depth, timeboxes and the order of questions adapt to the situation, and you say where you departed from the method and why:
 
 1. Run its **intake**: answer what you can from the conversation and the available material, then ask only the questions still open whose answer would change the work, in one message, five or fewer.
 2. If the user cannot or will not answer, proceed with explicit **⚠️ Assumption** markers rather than stalling.

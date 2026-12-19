@@ -1,5 +1,5 @@
 ---
-description: Frontend API layer — typed HTTP clients, error handling, request/response interceptors, caching with TanStack Query, OpenAPI codegen, and auth patterns.
+description: Frontend API layer — typed HTTP clients, error handling, request/response interceptors, caching with TanStack Query, OpenAPI codegen, and auth patterns. Use when building or reviewing how a frontend calls its backend.
 ---
 
 # Frontend API Layer

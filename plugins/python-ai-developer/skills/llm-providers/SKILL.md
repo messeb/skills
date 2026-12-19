@@ -1,5 +1,5 @@
 ---
-description: The five providers in practice — OpenAI, Anthropic, Google Gemini, xAI Grok, and Mistral. SDK and client setup for each, how model IDs should be resolved and pinned rather than hardcoded from memory, the capability matrix (streaming, tools, structured output, vision, caching, batch), which providers expose OpenAI-compatible endpoints and where that compatibility ends, token and cost accounting, and per-provider error surfaces.
+description: The five providers in practice — OpenAI, Anthropic, Google Gemini, xAI Grok, and Mistral. SDK and client setup for each, how model IDs should be resolved and pinned rather than hardcoded from memory, the capability matrix (streaming, tools, structured output, vision, caching, batch), which providers expose OpenAI-compatible endpoints and where that compatibility ends, token and cost accounting, and per-provider error surfaces. Use when calling a provider SDK directly or migrating to a new model.
 ---
 
 # LLM providers: OpenAI, Anthropic, Gemini, Grok, Mistral
@@ -81,18 +81,19 @@ text = next(b.text for b in resp.content if b.type == "text")
 
 Anthropic specifics worth knowing: `max_tokens` is **required**; the system prompt is a **top-level parameter**, not a message; `resp.content` is a list of typed blocks (`text`, `thinking`, `tool_use`) that you must narrow by `.type`; and current models support adaptive thinking via `thinking={"type": "adaptive"}` with depth controlled by `output_config={"effort": "low"|"medium"|"high"|"xhigh"|"max"}`. For values of `max_tokens` above roughly 16k, stream — non-streaming requests can hit HTTP timeouts.
 
-Behavior of the current generation (Opus 5.5, Fable 5.1) that changes integration code:
+Behavior of the current generation (Opus 5.5, Fable 5.2) that changes integration code. Check the model's "What's new" page on every upgrade; this table dates quickly:
 
 | Topic | What to do |
 | ------- | ------------ |
-| Effort | The primary control for intelligence, latency and cost. Opus 5.5 defaults to `medium`, Fable 5.1 to `high`. Level names do not mean the same amount of thinking across models, so set effort explicitly and re-run the sweep per model instead of carrying the old value over. To get less thinking, lower effort before adding "answer directly" prompt lines |
-| Thinking | Always on for Opus 5.5: it rejects `thinking={"type": "disabled"}`. Remove prompt lines that asked for written-out reasoning as a stand-in for thinking |
+| Effort | The primary control for intelligence, latency and cost. Opus 5.5 defaults to `medium`, Fable 5.2 to `high`. Level names do not mean the same amount of thinking across models, so set effort explicitly and re-run the sweep per model instead of carrying the old value over. To get less thinking, lower effort: "answer directly" prompt lines no longer reduce it on Fable 5.2 |
+| Thinking | Always on for Opus 5.5 and Fable 5.2: they reject `thinking={"type": "disabled"}`. Remove prompt lines that asked for written-out reasoning as a stand-in for thinking |
 | `max_tokens` | Thinking counts toward it even when the thinking text is not returned. Size it for thinking plus reply; long agentic turns work well at 128,000 (with streaming) |
 | Response blocks | A response may start with a `thinking` block whose text is empty under the default `display: "omitted"`. Narrow every block by `.type`; never assume `content[0]` is text |
+| Tool choice | Fable 5.2 rejects forced tool choice (`tool_choice` `any` or a named tool) with a 400. Use strict tool definitions or structured outputs when the shape must be guaranteed |
 | Refusals | Safety classifiers return a normal response with `stop_reason: "refusal"` and a `stop_details` category. Handle it as its own branch (see `llm-reliability-and-cost`) |
 | Reasoning extraction | Prompts that push the model to reproduce its reasoning in the reply can be declined with the `reasoning_extraction` category. Ask for a short explanation or a summary of actions, or read `display: "summarized"` thinking blocks |
 | Progress updates | Notes between tool calls arrive as progress-update `thinking` blocks, empty unless `display: "updates"` (beta header `thinking-display-updates-2026-08-18`). A client that renders only `text` blocks looks silent during long turns |
-| History | Keep the conversation append-only: send each assistant turn back exactly as returned. Fable 5.1 thinking blocks are bound to the exact conversation that produced them; editing an earlier turn, the system prompt or the tool list returns a 400 and restarts the prompt cache. Send per-turn reminders as turn-scoped system messages (`{"role": "system", "content": ..., "clear_at": "next_user_message"}`, beta header `mid-conversation-system-clear-at-2026-08-21`) instead of editing earlier messages |
+| History | Keep the conversation append-only: send each assistant turn back exactly as returned. Fable 5.2 thinking blocks are bound to the exact conversation that produced them and cannot be read by other models; editing an earlier turn, the system prompt or the tool list returns a 400 and restarts the prompt cache. On a fallback to another model, drop the thinking blocks from the history you send. Send per-turn reminders as turn-scoped system messages (`{"role": "system", "content": ..., "clear_at": "next_user_message"}`, beta header `mid-conversation-system-clear-at-2026-08-21`) instead of editing earlier messages |
 
 ### Google Gemini
 
@@ -248,7 +249,8 @@ Each SDK raises its own exception types. Translate them into your own taxonomy i
 | Effort value carried over from the previous model | Longer turns and higher cost, or lost quality; level names are not comparable across models |
 | `max_tokens` sized for the reply only | Thinking consumes the budget and the reply is cut off |
 | `content[0].text` assumed | Breaks when the response starts with a `thinking` block |
-| Editing earlier turns or the system prompt mid-session | Thinking blocks rejected (Fable 5.1) and the prompt cache restarts |
+| Editing earlier turns or the system prompt mid-session | Thinking blocks rejected (Fable 5.2) and the prompt cache restarts |
+| Forced `tool_choice` on a model that rejects it | 400 on every call; use strict tools or structured outputs |
 | Provider keys in code or images | Credential leak |
 
 ---

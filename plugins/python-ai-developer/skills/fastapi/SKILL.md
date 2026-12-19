@@ -1,5 +1,5 @@
 ---
-description: FastAPI for AI services — app factory and lifespan-managed clients, routers and dependency injection, Pydantic v2 request/response models, async discipline and the blocking-call trap, error handling with RFC 9457 problem details, file uploads for OCR, SSE streaming of model output, middleware, health and readiness probes, and OpenAPI hygiene.
+description: FastAPI for AI services — app factory and lifespan-managed clients, routers and dependency injection, Pydantic v2 request/response models, async discipline and the blocking-call trap, error handling with RFC 9457 problem details, file uploads for OCR, SSE streaming of model output, middleware, health and readiness probes, and OpenAPI hygiene. Use when building or reviewing a FastAPI service that calls models.
 ---
 
 # FastAPI for AI services

@@ -1,5 +1,5 @@
 ---
-description: Separation of Concerns — divide a system into distinct sections where each handles exactly one concern, so that changes to one section do not ripple into others.
+description: Separation of Concerns — divide a system into distinct sections where each handles exactly one concern, so that changes to one section do not ripple into others. Use when deciding where logic belongs or reviewing modules that mix responsibilities.
 ---
 
 # SoC — Separation of Concerns

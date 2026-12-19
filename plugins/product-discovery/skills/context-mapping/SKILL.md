@@ -1,5 +1,5 @@
 ---
-description: DDD context mapping — turn an Event Storming wall into named bounded contexts and the relationships between them (Partnership, Shared Kernel, Customer/Supplier, Conformist, Anticorruption Layer, Open Host Service, Published Language, Separate Ways, Big Ball of Mud). Covers boundary heuristics, the Bounded Context Canvas, team-topology implications, and Markdown + Mermaid templates for the context map.
+description: DDD context mapping — turn an Event Storming wall into named bounded contexts and the relationships between them (Partnership, Shared Kernel, Customer/Supplier, Conformist, Anticorruption Layer, Open Host Service, Published Language, Separate Ways, Big Ball of Mud). Covers boundary heuristics, the Bounded Context Canvas, team-topology implications, and Markdown + Mermaid templates for the context map. Use when it is unclear which team or system owns what, or how contexts should integrate.
 ---
 
 # Domain model and DDD context mapping

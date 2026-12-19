@@ -1,5 +1,5 @@
 ---
-description: Nuxt.js best practices — rendering modes, data fetching, routing conventions, middleware, modules, SEO, and performance.
+description: Nuxt.js best practices — rendering modes, data fetching, routing conventions, middleware, modules, SEO, and performance. Use when building, reviewing or auditing a Nuxt application.
 ---
 
 # Nuxt.js Best Practices

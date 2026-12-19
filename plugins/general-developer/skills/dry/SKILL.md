@@ -1,5 +1,5 @@
 ---
-description: Don't Repeat Yourself — every piece of knowledge must have a single, unambiguous representation. Know when to extract, when to leave duplication alone, and how to avoid the wrong abstraction.
+description: Don't Repeat Yourself — every piece of knowledge must have a single, unambiguous representation. Know when to extract, when to leave duplication alone, and how to avoid the wrong abstraction. Use when deciding whether to extract shared code or reviewing an abstraction.
 ---
 
 # DRY — Don't Repeat Yourself
