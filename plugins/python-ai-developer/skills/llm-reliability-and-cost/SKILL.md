@@ -82,7 +82,7 @@ Long stable prefixes — system prompt, few-shot examples, a document being aske
 
 ```python
 resp = await client.messages.create(
-    model="claude-opus-5-5", max_tokens=8000,   # leaves room for thinking
+    model=settings.model_default, max_tokens=8000,   # leaves room for thinking
     system=[{"type": "text", "text": BIG_STABLE_SYSTEM_PROMPT,
              "cache_control": {"type": "ephemeral"}}],
     messages=[{"role": "user", "content": question}],
@@ -142,7 +142,7 @@ Emit one structured record per model call:
 
 ```json
 {"request_id": "...", "tenant": "...", "feature": "invoice_extract",
- "provider": "anthropic", "model": "claude-opus-5-5", "prompt_version": "v3",
+ "provider": "anthropic", "model": "<model-id>", "prompt_version": "v3",
  "attempt": 1, "latency_ms": 1840, "ttft_ms": 320,
  "input_tokens": 5120, "cached_input_tokens": 4096, "output_tokens": 260,
  "reasoning_tokens": 0, "cost_usd": 0.0143, "finish_reason": "stop", "cache_hit": false}

@@ -1,0 +1,25 @@
+# Copy to .github/workflows/ci.yml. Replace each <ref> with the output of
+# scripts/latest-action-ref.sh. Python comes from .python-version.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@<ref>      # https://github.com/actions/checkout
+      - uses: astral-sh/setup-uv@<ref>    # https://github.com/astral-sh/setup-uv
+        with:
+          enable-cache: true
+      - run: uv lock --check              # fails if pyproject.toml and uv.lock drifted
+      - run: uv sync --frozen
+      - run: uv run --frozen ruff check .
+      - run: uv run --frozen mypy src
+      - run: uv run --frozen pytest --cov

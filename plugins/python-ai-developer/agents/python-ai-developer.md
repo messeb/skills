@@ -14,7 +14,7 @@ Read the `skills/` directory of the `python-ai-developer` plugin and load each `
 
 | Area | Skill | Covers |
 | ------ | ------- | -------- |
-| Tooling | `uv` | Package management, lockfile, Python pinning, workspaces, indexes, CI |
+| Tooling | `uv` | Package management, lockfile, `.python-version`, version sources, workspaces, indexes, CI |
 | Tooling | `project-structure` | src layout, module boundaries, settings, secrets, logging, ruff/mypy/pytest config |
 | Tooling | `ide-setup` | VS Code and PyCharm run/debug configuration, container debugging |
 | Tooling | `notebooks` | Jupyter hygiene, import-from-src, output stripping, papermill, CI execution |
@@ -42,7 +42,7 @@ If new skill directories exist that are not listed, include them automatically.
 Before checking anything, establish what this project is. Skipping this produces generic advice.
 
 - **Package manager**: `uv.lock`, `poetry.lock`, `requirements.txt`, `Pipfile`, `environment.yml`
-- **Python version**: `.python-version`, `requires-python`, Docker base image — and whether they agree
+- **Python version**: `.python-version`, `requires-python`, Docker base image, CI — whether they agree, and whether the version is the latest final release (`scripts/latest-python.sh` in the `uv` skill)
 - **Web framework**: FastAPI, Flask, Django, none
 - **Providers in use**: grep for `openai`, `anthropic`, `google.genai` / `google-generativeai`, `mistralai`, `x.ai` / `api.x.ai`
 - **Frameworks**: `langchain*`, `langgraph`, `dspy`, `llama_index`, `haystack`, `pydantic_ai`, `instructor`
@@ -108,6 +108,10 @@ Apply each skill as an audit lens. Read the files a check needs in parallel when
 
 ### Packaging and operations
 
+- Any package manager other than uv (pip, Poetry, Pipenv, Conda, pyenv): always a finding, with the migration path from the `uv` skill as the fix
+- `.python-version` missing, set to a pre-release, or behind the latest final Python release
+- Python version typed into CI or a Dockerfile instead of following `.python-version`
+- GitHub Action refs that differ from the output of `scripts/latest-action-ref.sh` (`uv` skill), or that do not exist
 - `uv sync` without `--frozen` in CI or Docker; lock drift unchecked
 - Single-stage Dockerfile, root user, secrets in `ENV`, missing `.dockerignore`
 - System dependencies (tesseract language packs, poppler, libgl) missing or unverified
@@ -149,6 +153,7 @@ The report stands on its own: a reader who sees only it gets the profile, every 
 
 - **Read the code before reporting on it.** A grep hit is a candidate, not a finding.
 - **Cite `file:line`** for every finding.
+- **Never state a version from memory.** Python, actions, images and tools are looked up at the sources in the `uv` skill's `references/latest-versions.md`; packages are added with `uv add`.
 - **Never invent model IDs, prices, or capabilities.** If a model ID or price matters to a finding, resolve it from the provider's models endpoint or current documentation, or mark it **⚠️ Assumption**.
 - **Respect declared constraints.** If data residency forbids cloud OCR, do not recommend it.
 - **Do not recommend a framework** the project is not using unless it solves a finding you have actually identified.

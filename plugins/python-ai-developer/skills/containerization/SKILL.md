@@ -13,10 +13,13 @@ Use this skill when packaging a FastAPI AI service, when image builds are slow, 
 ## 1. The base image
 
 ```dockerfile
-# syntax=docker/dockerfile:1.9
-ARG PYTHON_VERSION=3.12
+# No default on purpose: the version comes from .python-version (see below)
+ARG PYTHON_VERSION
 
-FROM ghcr.io/astral-sh/uv:python${PYTHON_VERSION}-bookworm-slim AS builder
+FROM ghcr.io/astral-sh/uv:<uv-version> AS uv
+
+FROM python:${PYTHON_VERSION}-slim AS builder
+COPY --from=uv /uv /usr/local/bin/uv
 ENV UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy \
     UV_PYTHON_DOWNLOADS=never
@@ -26,16 +29,18 @@ WORKDIR /app
 RUN --mount=type=cache,target=/root/.cache/uv \
     --mount=type=bind,source=uv.lock,target=uv.lock \
     --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
+    --mount=type=bind,source=.python-version,target=.python-version \
     uv sync --frozen --no-install-project --no-dev
 
 # 2) Project layer — rebuilt on every source change, which is cheap
 COPY src/ ./src/
-COPY pyproject.toml uv.lock ./
+# README.md is referenced by pyproject.toml; the project does not build without it
+COPY pyproject.toml uv.lock .python-version README.md ./
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --no-dev
 
 
-FROM python:${PYTHON_VERSION}-slim-bookworm AS runtime
+FROM python:${PYTHON_VERSION}-slim AS runtime
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     PATH="/app/.venv/bin:$PATH"
@@ -58,6 +63,14 @@ HEALTHCHECK --interval=30s --timeout=3s --start-period=40s --retries=3 \
 
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
 ```
+
+Build with the version the project pins:
+
+```bash
+docker build --build-arg PYTHON_VERSION="$(cat .python-version)" -t my-ai-service .
+```
+
+Builder and runtime use the same Python image, so the interpreter path inside `.venv` stays valid after the copy. `UV_PYTHON_DOWNLOADS=never` makes the build fail if image and `.python-version` disagree, instead of downloading a second interpreter. Resolve `<uv-version>` and the other placeholders in this file from the source repositories listed in the `uv` skill's `references/latest-versions.md`.
 
 The two-step `uv sync` is the whole trick: dependencies (slow, rarely changing) and project code (fast, always changing) land in separate layers, so a code edit does not reinstall PyTorch. See `uv`.
 
@@ -120,12 +133,24 @@ RUN python -c "import cv2, pytesseract; print(pytesseract.get_languages())"
 ## 4. GPU images
 
 ```dockerfile
-FROM nvidia/cuda:12.4.1-cudnn-runtime-ubuntu22.04 AS runtime
-RUN apt-get update && apt-get install -y --no-install-recommends python3.12 python3.12-venv \
-    && rm -rf /var/lib/apt/lists/*
+FROM ghcr.io/astral-sh/uv:<uv-version> AS uv
+
+FROM nvidia/cuda:<cuda-runtime-tag> AS builder
+COPY --from=uv /uv /usr/local/bin/uv
+ENV UV_PYTHON_INSTALL_DIR=/opt/python UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy
+WORKDIR /app
+COPY .python-version ./
+# Installs the interpreter named in .python-version
+RUN uv python install
+# ... the same two uv sync steps as in §1 ...
+
+FROM nvidia/cuda:<cuda-runtime-tag> AS runtime
+COPY --from=builder /opt/python /opt/python
+# ... the rest of the runtime stage as in §1 ...
 ```
 
-- The tags in these examples (Python, CUDA, uv, Dockerfile syntax) date from when the skill was written; look up the current tag in the registry and the CUDA version the pinned torch wheel supports before writing them into a Dockerfile.
+- uv installs Python here because the distribution's packages rarely offer the version in `.python-version`.
+- Choose `<cuda-runtime-tag>` by the CUDA version the locked torch wheel is built for, then look the tag up at <https://hub.docker.com/r/nvidia/cuda/tags>.
 - Use the **runtime** CUDA image, not `devel`, unless you compile kernels — it is several gigabytes smaller.
 - The CUDA version in the image must match what the framework wheel expects; pin the torch index accordingly (`uv`).
 - Run with `--gpus all` (Docker) or the device plugin (Kubernetes); the container does not need a driver, only the toolkit.
@@ -159,9 +184,11 @@ services:
   api:
     build:
       context: .
-      target: builder                     # dev deps available
+      target: builder                     # has uv; adds the dev group on start
+      args:
+        PYTHON_VERSION: ${PYTHON_VERSION:?run via the command below}
     command: >
-      python -Xfrozen_modules=off -m debugpy --listen 0.0.0.0:5678
+      uv run --frozen python -Xfrozen_modules=off -m debugpy --listen 0.0.0.0:5678
       -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
     ports: ["8000:8000", "5678:5678"]     # app + debugger
     volumes:
@@ -173,20 +200,28 @@ services:
       db: {condition: service_healthy}
 
   worker:
-    build: {context: ., target: builder}  # same image, different command
-    command: python -m app.worker
+    build:                                # same image, different command
+      context: .
+      target: builder
+      args:
+        PYTHON_VERSION: ${PYTHON_VERSION:?run via the command below}
+    command: uv run --frozen python -m app.worker
     volumes: ["./src:/app/src"]
     env_file: [.env]
 
   db:
-    image: postgres:16-alpine
+    image: postgres:<postgres-version>-alpine
     environment: {POSTGRES_PASSWORD: dev}
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 5s
-    volumes: ["pgdata:/var/lib/postgresql/data"]
+    volumes: ["pgdata:/var/lib/postgresql"]   # older images: /var/lib/postgresql/data
 
 volumes: { pgdata: }
+```
+
+```bash
+PYTHON_VERSION="$(cat .python-version)" docker compose up --build
 ```
 
 `-Xfrozen_modules=off` avoids debugger warnings on modern Python. See `ide-setup` for attaching VS Code and PyCharm to port 5678.
@@ -233,6 +268,7 @@ volumes: { pgdata: }
 - [ ] Multi-stage build; runtime image free of build tooling
 - [ ] Dependency and project layers separated; `uv sync --frozen` in both
 - [ ] `.dockerignore` excludes `.venv`, `.git`, data, models, notebooks
+- [ ] Python version passed in from `.python-version`, not written into the Dockerfile
 - [ ] Base images pinned by digest for production
 - [ ] Non-root user with a fixed UID; read-only root filesystem where possible
 - [ ] System dependencies for OCR/ML installed and verified at build time

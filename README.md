@@ -220,7 +220,7 @@ Skills and an audit agent for Python AI application development — project tool
 
 | Category | Skill | Description |
 | ---------- | ------- | ------------- |
-| Tooling | `uv` | Project init, dependency groups vs extras, the lockfile and `--frozen`, Python pinning, workspaces, PyTorch/CUDA index configuration, Docker and CI usage, migration from pip/Poetry/Conda |
+| Tooling | `uv` | Project init, dependency groups vs extras, the lockfile and `--frozen`, `.python-version` with the latest final Python release, version lookup at the source repos, workspaces, PyTorch/CUDA index configuration, Docker and CI usage, migration from pip/Poetry/Conda |
 | Tooling | `project-structure` | src layout, module boundaries that keep provider SDKs at the edge, typed settings with `SecretStr`, structured logging, ruff/mypy/pytest configuration |
 | Tooling | `ide-setup` | VS Code `launch.json` and PyCharm run configurations for API, worker, tests and container attach; debugpy path mappings; async and multi-worker debugging pitfalls |
 | Tooling | `notebooks` | Kernel setup with uv, the import-from-`src` rule, nbstripout and jupytext, papermill parameterised reports, notebooks in CI, secrets and data hygiene |

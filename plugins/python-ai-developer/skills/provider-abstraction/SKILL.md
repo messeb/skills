@@ -230,7 +230,7 @@ Reasonable default: **own thin adapters** for two to five providers inside one s
 ## 6. Testing adapters
 
 - **Unit-test the translation**, not the network: feed a recorded vendor response object into the mapping code and assert the `Completion`.
-- **Record fixtures once** against the real API (`pytest -m llm`), commit the sanitised JSON, and replay it in CI. See `llm-testing-and-evals`.
+- **Record fixtures once** against the real API (`uv run pytest -m llm`), commit the sanitised JSON, and replay it in CI. See `llm-testing-and-evals`.
 - **Contract-test every adapter with the same suite** so all five satisfy the same protocol.
 - **Test the error mapping explicitly** — construct each vendor exception and assert the local type and its retriable classification.
 - **Test the fallback policy with fakes**, not with real outages: a fake that raises `ProviderUnavailable` twice then succeeds.

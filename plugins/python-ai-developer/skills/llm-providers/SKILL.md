@@ -19,12 +19,22 @@ Provider model identifiers change often — new models ship, old ones are deprec
 
 ```bash
 # Each provider exposes a models listing; use it rather than memory.
-python -c "from openai import OpenAI; print([m.id for m in OpenAI().models.list()])"
-python -c "import anthropic; print([m.id for m in anthropic.Anthropic().models.list()])"
-python -c "from mistralai import Mistral; import os; print([m.id for m in Mistral(api_key=os.environ['MISTRAL_API_KEY']).models.list().data])"
+uv run python -c "from openai import OpenAI; print([m.id for m in OpenAI().models.list()])"
+uv run python -c "import anthropic; print([m.id for m in anthropic.Anthropic().models.list()])"
+uv run python -c "from mistralai import Mistral; import os; print([m.id for m in Mistral(api_key=os.environ['MISTRAL_API_KEY']).models.list().data])"
 ```
 
-For **Anthropic**, the current model IDs at the time of writing are `claude-opus-5-5` (Opus 5.5), `claude-sonnet-5-5` (Sonnet 5.5), `claude-fable-5-1` (Fable 5.1) and `claude-haiku-4-5` (Haiku 4.5); use the exact string with no date suffix, and default to `claude-opus-5-5` unless you have a reason to downgrade. For the other four providers, resolve IDs from their models endpoint or current docs — do not copy identifiers out of a blog post or a model's own recollection.
+Write the exact string the endpoint returns; do not copy identifiers from this plugin, a blog post or a model's own recollection. The examples in all skills use `settings.model_default` for that reason. Sources:
+
+| Provider | Current models | SDK repository |
+| ---------- | ---------------- | ---------------- |
+| Anthropic | <https://platform.claude.com/docs/en/about-claude/models/overview> | <https://github.com/anthropics/anthropic-sdk-python> |
+| OpenAI | <https://platform.openai.com/docs/models> | <https://github.com/openai/openai-python> |
+| Google Gemini | <https://ai.google.dev/gemini-api/docs/models> | <https://github.com/googleapis/python-genai> |
+| xAI Grok | <https://docs.x.ai/docs/models> | <https://github.com/xai-org/xai-sdk-python> |
+| Mistral | <https://docs.mistral.ai/getting-started/models/> | <https://github.com/mistralai/client-python> |
+
+Where this plugin describes the behavior of a named model generation, check the provider's current documentation before relying on it for a newer one.
 
 Record in your config which model each *task* uses, not one global model: extraction, chat, and cheap classification usually want different tiers.
 
@@ -61,7 +71,7 @@ client = anthropic.AsyncAnthropic(api_key=settings.anthropic_api_key.get_secret_
                                   timeout=60.0, max_retries=0)
 
 resp = await client.messages.create(
-    model="claude-opus-5-5",
+    model=settings.model_default,
     max_tokens=16000,                      # required; thinking counts toward it
     system="You extract structured data from contracts.",
     messages=[{"role": "user", "content": "..."}],

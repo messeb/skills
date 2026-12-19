@@ -90,7 +90,7 @@ Papermill executes a notebook with injected parameters, which turns a notebook i
 
 ```python
 # cell tagged "parameters"
-model = "claude-opus-5-5"
+model = ""                  # required, passed with -p
 dataset = "evals/invoices.jsonl"
 sample_size = 100
 ```
@@ -98,7 +98,7 @@ sample_size = 100
 ```bash
 uv run papermill notebooks/eval_report.ipynb \
     out/eval_2026-09-06.ipynb \
-    -p model claude-opus-5-5 -p sample_size 200
+    -p model "$MODEL_DEFAULT" -p sample_size 200
 ```
 
 This is a good fit for evaluation reports (`llm-testing-and-evals`) and OCR accuracy sweeps: the notebook renders charts and tables, the executed copy is archived as the record of that run, and the parameters are explicit rather than edited into cells.
@@ -111,10 +111,10 @@ Keep the heavy lifting in `src/` even here — the notebook orchestrates and vis
 
 | Level | Approach |
 | ------- | ---------- |
-| Do they still run? | `pytest --nbmake notebooks/` or `jupyter nbconvert --execute` in CI |
+| Do they still run? | `uv run pytest --nbmake notebooks/` or `uv run jupyter nbconvert --execute` in CI |
 | Do they still produce the right numbers? | Extract assertions into a test that imports the same functions |
-| Are outputs stripped? | `nbstripout --verify` as a pre-commit hook |
-| Is the paired script in sync? | `jupytext --sync --check` |
+| Are outputs stripped? | `uv run nbstripout --verify` as a pre-commit hook |
+| Is the paired script in sync? | `uv run jupytext --sync --check` |
 
 Executing notebooks in CI catches the most common rot — an import that moved, a function whose signature changed — but keep them fast and offline (use fixtures, not live provider calls) or they will be disabled within a month. Notebooks that need credentials or GPUs belong in a manual or nightly job.
 

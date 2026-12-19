@@ -16,7 +16,7 @@ Use this skill when starting a Python AI service, when provider SDK imports have
 my-ai-service/
 ├── pyproject.toml
 ├── uv.lock
-├── .python-version
+├── .python-version           # latest final Python release line, see `uv`
 ├── .env.example              # committed; .env is not
 ├── src/
 │   └── app/
@@ -103,8 +103,8 @@ class Settings(BaseSettings):
 
     # Model ids are configuration, never literals in code — they change often
     default_provider: Literal["openai", "anthropic", "gemini", "grok", "mistral"] = "anthropic"
-    model_default: str = "claude-opus-5-5"
-    model_cheap: str = "claude-haiku-4-5"
+    model_default: str            # required, set in .env; IDs from the provider, see `llm-providers`
+    model_cheap: str
 
     request_timeout_s: float = 60.0
     max_retries: int = 3
@@ -185,8 +185,7 @@ ignore = ["E501"]
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["S101"]            # assert is fine in tests
 
-[tool.mypy]
-python_version = "3.12"
+[tool.mypy]                      # no python_version: mypy uses the interpreter uv provides
 strict = true
 files = ["src", "tests"]
 
@@ -208,7 +207,7 @@ source = ["src"]
 branch = true
 ```
 
-Default the test run to unit tests only — `pytest -m "not integration and not llm"` — so the suite stays fast, offline, and free. The `ASYNC` and `S` ruff rules earn their place here specifically: `ASYNC` catches blocking calls inside `async def` (the most common FastAPI performance bug), and `S` catches hardcoded secrets and unsafe subprocess use.
+Default the test run to unit tests only — `uv run pytest -m "not integration and not llm"` — so the suite stays fast, offline, and free. The `ASYNC` and `S` ruff rules earn their place here specifically: `ASYNC` catches blocking calls inside `async def` (the most common FastAPI performance bug), and `S` catches hardcoded secrets and unsafe subprocess use.
 
 ---
 

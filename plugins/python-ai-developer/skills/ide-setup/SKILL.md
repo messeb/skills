@@ -15,7 +15,7 @@ Use this skill when onboarding, when debugging inside Docker is needed, or when 
 Both IDEs must point at the uv-managed virtualenv, not a system Python.
 
 ```bash
-uv sync                 # creates ./.venv
+uv sync                 # creates ./.venv with the Python from .python-version
 ```
 
 - **VS Code**: `"python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python"` in `.vscode/settings.json`, or *Python: Select Interpreter* → `./.venv/bin/python`.
@@ -135,7 +135,7 @@ Both IDEs attach to the same `debugpy` server, so one Compose setup serves the w
 services:
   api:
     command: >
-      python -Xfrozen_modules=off -m debugpy --listen 0.0.0.0:5678
+      uv run --frozen python -Xfrozen_modules=off -m debugpy --listen 0.0.0.0:5678
       -m uvicorn app.main:app --host 0.0.0.0 --port 8000
     ports: ["8000:8000", "5678:5678"]
     volumes: ["./src:/app/src"]

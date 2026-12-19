@@ -4,6 +4,21 @@ All notable changes to this project will be documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.5.0] - 2026-12-19
+
+### Added
+
+- `python-ai-developer:uv` — `scripts/latest-python.sh` (latest final release line from python.org, no pre-releases), `scripts/latest-action-ref.sh`, `templates/ci.yml` and `references/latest-versions.md` with the source repository of every action, tool and image
+
+### Changed
+
+- `python-ai-developer` — every Python project uses uv, with a committed `.python-version` as the single source for uv, CI, Docker and the IDE; Conda is no longer an accepted exception, and the agent reports other package managers, outdated Python and wrong action refs as findings. Hardcoded Python, package, action, CUDA and image versions replaced by lookups. Model IDs in the examples come from settings, with links to each provider's model list
+
+### Fixed
+
+- `python-ai-developer:uv` — the CI example used `astral-sh/setup-uv@v10`, a tag that does not exist
+- `python-ai-developer:containerization` — uv is copied from its own image instead of using a combined uv/Python tag that is missing for newer Python versions; `README.md` is copied because `uv init` projects do not build without it; the GPU image gets Python from uv; Compose commands run through `uv run` so the dev group is available
+
 ## [1.4.0] - 2026-12-19
 
 ### Added

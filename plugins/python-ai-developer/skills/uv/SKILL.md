@@ -1,5 +1,5 @@
 ---
-description: uv as the single Python package and project manager — project init and layout, dependency groups and optional extras, the lockfile and `uv sync --frozen`, Python version pinning, workspaces for monorepos, `uv run` and `uvx`, PyTorch and CUDA index configuration, Docker and CI usage, and migration from pip/Poetry/Conda.
+description: uv as the single Python package and project manager — project init and layout, dependency groups and optional extras, the lockfile and `uv sync --frozen`, a `.python-version` file with the latest final Python release, workspaces for monorepos, `uv run` and `uvx`, PyTorch and CUDA index configuration, Docker and CI usage, and migration from pip/Poetry/Conda. Every Python project uses uv; versions are looked up at the source, never hardcoded.
 ---
 
 # uv
@@ -15,23 +15,26 @@ Use this skill when starting a Python AI project, when adding or upgrading depen
 | Problem | What uv does |
 | --------- | -------------- |
 | Resolving `torch`, `transformers`, CUDA wheels takes minutes | Resolution and install are typically 10–100× faster than pip |
-| The dev box has Python 3.12, the image has 3.11 | `uv python install` manages interpreters; `.python-version` pins one |
+| The dev box and the image run different Python versions | `uv python install` manages interpreters; `.python-version` pins one |
 | `pip freeze` output differs per platform | `uv.lock` is cross-platform and resolves for all declared targets |
 | CPU wheels locally, CUDA wheels in prod | Per-index and per-platform source pinning in `pyproject.toml` |
 | Notebook, API, and training share dependencies badly | Dependency groups and workspaces |
 | Container builds re-resolve every time | `--frozen` plus a cache mount gives deterministic, cached installs |
 
-One tool replaces pip, pip-tools, pipx, virtualenv, pyenv, and (for most projects) Poetry.
+One tool replaces pip, pip-tools, pipx, virtualenv, pyenv, Pipenv, Poetry, and Conda.
 
 ---
 
 ## 2. Project setup
 
+Every Python project uses uv: services, libraries, notebooks and one-off scripts alike. There is no pip, Poetry, Pipenv, Conda or pyenv variant of these instructions.
+
 ```bash
-uv init --package my-ai-service     # src layout with a build backend
+PY=$(scripts/latest-python.sh)      # from this skill's folder; latest final release, X.Y
+uv init --package --python "$PY" my-ai-service   # src layout, .python-version, requires-python
 cd my-ai-service
-uv python pin 3.12                  # writes .python-version
-uv add fastapi uvicorn[standard] pydantic-settings httpx
+uv python pin "$PY"                 # make sure .python-version says exactly X.Y
+uv add fastapi 'uvicorn[standard]' pydantic-settings httpx
 uv add --group dev pytest pytest-asyncio pytest-cov ruff mypy
 uv add --group notebook jupyterlab ipykernel
 uv sync                             # create .venv and install everything
@@ -39,44 +42,56 @@ uv sync                             # create .venv and install everything
 
 `uv add` edits `pyproject.toml`, re-locks, and installs in one step — do not hand-edit dependency lists and then forget to re-lock.
 
+### Python version: the `.python-version` file
+
+Every project commits a `.python-version` file at its root. It is the single source for the interpreter: uv, CI, the Docker build and the IDE all follow it.
+
+| Rule | Reason |
+| ------ | -------- |
+| Take the version from `scripts/latest-python.sh` | It reads python.org, the source of <https://www.python.org/downloads/>, and returns only final releases |
+| Write `X.Y`, not `X.Y.Z` | Security patches arrive without a commit |
+| Never pin an alpha, beta or release candidate | Packages publish wheels for final releases |
+| Keep `requires-python` on the same line: `>=X.Y,<X.(Y+1)`. `uv init` writes only the lower bound, so add the upper one | One interpreter to resolve for and test against |
+
+If uv does not know the version yet, update uv first (`uv self update`, or `brew upgrade uv`). If a dependency has no wheel for the newest Python yet, `uv sync` fails or starts compiling: name the package, propose the previous release line, and let the user decide. Do not downgrade silently.
+
+In an existing project, compare `.python-version` with the script's output and offer the upgrade as its own change: pin, adjust `requires-python`, `uv lock --upgrade`, run the tests.
+
 ### pyproject.toml
 
 ```toml
 [project]
 name = "my-ai-service"
 version = "0.1.0"
-requires-python = ">=3.12,<3.13"
+requires-python = ">=X.Y,<X.(Y+1)"    # X.Y from .python-version; uv init leaves the upper end open
 dependencies = [
-    "fastapi>=0.115",
-    "uvicorn[standard]>=0.32",
-    "pydantic>=2.9",
-    "pydantic-settings>=2.6",
-    "httpx>=0.27",
+    "fastapi>=<version>",             # all entries written by `uv add`
+    "uvicorn[standard]>=<version>",
+    "pydantic-settings>=<version>",
+    "httpx>=<version>",
 ]
 
 [project.optional-dependencies]
-# Extras are for *consumers* of your package: `pip install my-ai-service[ocr]`
-ocr = ["pytesseract>=0.3.13", "pdf2image>=1.17"]
-ml = ["scikit-learn>=1.5", "pandas>=2.2"]
+# Extras are for *consumers* of your package: `uv add 'my-ai-service[ocr]'`
+ocr = ["pytesseract>=<version>", "pdf2image>=<version>"]
+ml = ["scikit-learn>=<version>", "pandas>=<version>"]
 
 [dependency-groups]
 # Groups are for *developers*; they never ship in the wheel.
-dev = ["pytest>=8.3", "pytest-asyncio>=0.24", "pytest-cov>=6.0", "ruff>=0.8", "mypy>=1.13"]
-notebook = ["jupyterlab>=4.3", "ipykernel>=6.29", "nbstripout>=0.8"]
+dev = ["pytest>=<version>", "ruff>=<version>", "mypy>=<version>"]
+notebook = ["jupyterlab>=<version>", "ipykernel>=<version>"]
 
 [tool.uv]
 default-groups = ["dev"]
 
-[build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+# [build-system]: keep what `uv init --package` generated
 ```
 
-The version floors above illustrate the shape, not current releases. When creating a project, add each dependency with `uv add <package>` so uv resolves and records the current version, and look up the current Python release and GitHub Action tags (`setup-uv`) instead of copying numbers from this file.
+The file shows the shape only. Add each dependency with `uv add <package>` (`--group dev`, `--optional ocr`), so uv resolves and records the current version; never type a lower bound from memory. Sources for everything else that carries a version, such as GitHub Actions, images and CUDA builds, are in [`references/latest-versions.md`](references/latest-versions.md).
 
 **Extras vs groups** is the distinction people get wrong: an *extra* is an installable feature of your published package; a *dependency group* is tooling that only ever exists in a developer's or CI's environment. Test runners, linters, and Jupyter belong in groups.
 
-Pin `requires-python` to a narrow range. `>=3.10` forces the resolver to find dependency versions compatible with every version in the range, which silently holds packages back.
+Pin `requires-python` to a narrow range. An open range across several release lines forces the resolver to find dependency versions compatible with all of them, which silently holds packages back.
 
 ---
 
@@ -87,7 +102,7 @@ Pin `requires-python` to a narrow range. `>=3.10` forces the resolver to find de
 | Install exactly what the lockfile says | `uv sync --frozen` |
 | Install including a group | `uv sync --group notebook` |
 | Install only production deps | `uv sync --no-dev --frozen` |
-| Add a dependency | `uv add "transformers>=4.46"` |
+| Add a dependency | `uv add transformers` |
 | Add a dev dependency | `uv add --group dev ruff` |
 | Remove | `uv remove transformers` |
 | Upgrade one package | `uv lock --upgrade-package transformers` |
@@ -137,14 +152,14 @@ url = "https://download.pytorch.org/whl/cpu"
 explicit = true                 # only used by packages that name it
 
 [[tool.uv.index]]
-name = "pytorch-cu124"
-url = "https://download.pytorch.org/whl/cu124"
+name = "pytorch-cuda"
+url = "https://download.pytorch.org/whl/<cuda-tag>"   # see references/latest-versions.md
 explicit = true
 
 [tool.uv.sources]
 torch = [
-    { index = "pytorch-cpu",   marker = "sys_platform == 'darwin'" },
-    { index = "pytorch-cu124", marker = "sys_platform == 'linux'" },
+    { index = "pytorch-cpu",  marker = "sys_platform == 'darwin'" },
+    { index = "pytorch-cuda", marker = "sys_platform == 'linux'" },
 ]
 ```
 
@@ -175,36 +190,15 @@ One lockfile at the root, one shared `.venv`, and local packages resolved from t
 
 ## 7. Docker and CI
 
-```dockerfile
-FROM ghcr.io/astral-sh/uv:python3.12-bookworm-slim AS builder
-ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy
-WORKDIR /app
+**Docker**: take uv from its official image, the interpreter from `.python-version`, and install dependencies before the project so that the expensive layer stays cached when only your source changes. The full multi-stage Dockerfile is in `containerization`.
 
-# Dependency layer — cached until the lockfile changes
-RUN --mount=type=cache,target=/root/.cache/uv \
-    --mount=type=bind,source=uv.lock,target=uv.lock \
-    --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
-    uv sync --frozen --no-install-project --no-dev
+**GitHub Actions**: copy [`templates/ci.yml`](templates/ci.yml) to `.github/workflows/ci.yml`, then fill in the refs:
 
-# Project layer
-COPY . /app
-RUN --mount=type=cache,target=/root/.cache/uv \
-    uv sync --frozen --no-dev
+```bash
+scripts/latest-action-ref.sh actions/checkout astral-sh/setup-uv
 ```
 
-The two-stage sync (`--no-install-project`, then the project) is what keeps the expensive dependency layer cached when only your source changes. See `containerization` for the full multi-stage image.
-
-```yaml
-# GitHub Actions
-- uses: astral-sh/setup-uv@v10
-  with:
-    enable-cache: true
-- run: uv sync --frozen
-- run: uv lock --check          # fail if pyproject and lock drifted
-- run: uv run ruff check .
-- run: uv run mypy src
-- run: uv run pytest --cov
-```
+The workflow names no Python version and does not use `actions/setup-python`: uv reads `.python-version` and installs that interpreter. Sources for further actions: [`references/latest-versions.md`](references/latest-versions.md).
 
 ---
 
@@ -215,10 +209,11 @@ The two-stage sync (`--no-install-project`, then the project) is what keeps the 
 | `requirements.txt` | `uv init`, then `uv add -r requirements.txt`, then delete it (or keep it generated via `uv export`) |
 | Poetry | `uvx migrate-to-uv` converts `[tool.poetry]` to PEP 621 `[project]`; verify `requires-python`, groups, and sources afterwards |
 | Pipenv | `uv add -r <(pipenv requirements)` |
-| Conda | Keep Conda only if you need non-Python system libraries it uniquely provides (some CUDA/GDAL setups). Otherwise move to uv and install system libraries in the Dockerfile |
+| Conda | `uv init`, then `uv add` the Python packages from `environment.yml`; install its system libraries (CUDA, GDAL, ...) in the Dockerfile or with the OS package manager |
+| pyenv, `setup.py` | `uv python pin` replaces the pyenv version; move metadata and dependencies to `[project]` |
 | pip-tools | `.in` files become `[project.dependencies]`; `.txt` becomes `uv.lock` |
 
-After any migration: delete the old lockfile, run `uv sync --frozen` in a clean container, and run the test suite. A migration that has not been verified in a clean environment is not finished.
+After any migration: set `.python-version` as described in §2, delete the old lockfile and tool configuration, run `uv sync --frozen` in a clean container, and run the test suite. A migration that has not been verified in a clean environment is not finished.
 
 ---
 
@@ -230,20 +225,26 @@ After any migration: delete the old lockfile, run `uv sync --frozen` in a clean 
 | `.venv/` committed | Huge repo, broken on other platforms |
 | `uv.lock` not committed | No reproducibility; the point of the tool is lost |
 | `uv sync` without `--frozen` in CI or Docker | Silent re-resolution; the image differs from the lock |
-| Wide `requires-python` (`>=3.9`) | Resolver holds every dependency back to the oldest compatible version |
+| Wide `requires-python` across several release lines | Resolver holds every dependency back to the oldest compatible version |
 | Dev tooling in `[project.dependencies]` | pytest and ruff ship to production |
 | Extras used for developer tooling | Consumers get your linter |
 | Index without `explicit = true` | Unrelated packages silently resolve from a CUDA index |
 | Credentials inline in `pyproject.toml` | Secrets in git |
 | Re-locking as a side effect of an unrelated commit | Unreviewed dependency changes |
-| Mixing Conda and uv in one environment | Two resolvers, one site-packages, unexplainable breakage |
+| A second package manager next to uv (pip, Poetry, Conda) | Two resolvers, one site-packages, unexplainable breakage |
+| No `.python-version`, or a Python version typed into CI or the Dockerfile | Laptop, CI and image run different interpreters |
+| Pre-release Python in `.python-version` | Missing wheels, behaviour that still changes |
+| Action version shortened to a major by hand, or copied from memory | The tag may not exist, and the workflow cannot start |
 
 ---
 
 ## 10. Checklist
 
 - [ ] `pyproject.toml` uses PEP 621 `[project]`, with a narrow `requires-python`
-- [ ] `.python-version` committed and matched by the Docker base image
+- [ ] uv is the only package manager; no `requirements.txt`, `poetry.lock`, `Pipfile` or `environment.yml` maintained by hand
+- [ ] `.python-version` committed with the latest final release line from `scripts/latest-python.sh`
+- [ ] `requires-python`, CI and the Docker base image follow `.python-version`
+- [ ] Every action ref comes from `scripts/latest-action-ref.sh`
 - [ ] `uv.lock` committed; `.venv/` git-ignored
 - [ ] Runtime dependencies, consumer extras, and dev groups separated correctly
 - [ ] Special indexes declared with `explicit = true`; credentials from the environment
