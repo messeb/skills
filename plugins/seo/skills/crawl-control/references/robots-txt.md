@@ -143,10 +143,16 @@ Sitemap: https://example.com/sitemap.xml
 User-agent: OAI-SearchBot
 Allow: /
 
+User-agent: Claude-SearchBot
+Allow: /
+
 User-agent: PerplexityBot
 Allow: /
 
 User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-User
 Allow: /
 
 # Block scraping for model training
@@ -196,7 +202,16 @@ Disallow: /
 User-agent: PerplexityBot
 Disallow: /
 
+User-agent: Perplexity-User
+Disallow: /
+
 User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Claude-SearchBot
+Disallow: /
+
+User-agent: Claude-User
 Disallow: /
 
 User-agent: anthropic-ai
@@ -218,6 +233,30 @@ Allow: /
 Sitemap: https://example.com/sitemap.xml
 ```
 
+None of the three levels is enforced by this file. User-triggered fetchers (`ChatGPT-User`, `Perplexity-User`) may ignore it, because a person asked for the page. To enforce Level B or C, set the same policy at the CDN; to be sure that Level A works, test it. Both: `seo:ai-crawler-access`.
+
+### `Content-Signal` — state the use, not only the access
+
+`Allow` and `Disallow` control fetching. `Content-Signal` states what the fetched content may be used for:
+
+```text
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+```
+
+| Signal | Use |
+| -------- | ----- |
+| `search` | search index with links and short excerpts; not AI summaries |
+| `ai-input` | input for AI answers: grounding, retrieval |
+| `ai-train` | training or fine-tuning models |
+
+- `yes` permits, `no` refuses, a missing signal says nothing.
+- It is a preference and a reservation of rights, not a lock. Combine it with bot groups and edge rules.
+- It belongs to the `User-agent` group it stands in. A bot with its own group does not read the signal in the `*` group, so repeat it there if it should apply.
+- Keep it consistent: `ai-train=yes` next to `Disallow: /` for `GPTBot` leaves the policy open to interpretation.
+- Cloudflare adds these signals itself when its managed `robots.txt` is active. Check the live file for duplicates.
+
 ### Bot reference
 
 Crawler names change often: operators add, split and retire user agents within months. Treat the table below as a starting list, not as current fact. Before you write or audit an AI-bot policy, check each operator's published crawler documentation for the current user-agent tokens and what each one is used for, and search for any token you do not confidently recognize, spelled as written.
@@ -234,13 +273,14 @@ Crawler names change often: operators add, split and retire user agents within m
 | `Yandex` | Yandex | Search index |
 | `Baiduspider` | Baidu | Search index |
 | `GPTBot` | OpenAI | Training |
-| `ChatGPT-User` | OpenAI | On-demand fetch when ChatGPT user clicks a link |
+| `ChatGPT-User` | OpenAI | On-demand fetch when a ChatGPT user asks; may ignore `robots.txt` |
 | `OAI-SearchBot` | OpenAI | ChatGPT Search index |
-| `ClaudeBot` | Anthropic | Training & search |
-| `anthropic-ai` | Anthropic | Legacy / training |
-| `Claude-Web` | Anthropic | On-demand fetch |
+| `ClaudeBot` | Anthropic | Training |
+| `Claude-SearchBot` | Anthropic | Search quality for Claude |
+| `Claude-User` | Anthropic | On-demand fetch when a Claude user asks |
+| `anthropic-ai`, `Claude-Web` | Anthropic | Older tokens, no longer in Anthropic's docs |
 | `PerplexityBot` | Perplexity | Index |
-| `Perplexity-User` | Perplexity | On-demand fetch |
+| `Perplexity-User` | Perplexity | On-demand fetch; generally ignores `robots.txt` |
 | `cohere-ai` | Cohere | Training |
 | `CCBot` | Common Crawl | Open dataset (used by many model trainers) |
 | `Bytespider` | ByteDance | Training |

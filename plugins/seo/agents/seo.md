@@ -33,6 +33,9 @@ Currently registered skills:
 | `resource-hints` | preconnect, dns-prefetch, preload, modulepreload, prefetch, fetchpriority, font-preload patterns, Speculation Rules, hint ordering, HTTP `Link` header, anti-patterns |
 | `third-party-scripts` | Loading analytics, tag managers, A/B platforms, chat widgets, social embeds, marketing pixels — defer/async/idle, consent gating, Partytown, per-page-type budgets, CSP allowlists, regression detection |
 | `internal-linking` | Site architecture (hub-and-spoke / topic clusters), anchor-text variety, contextual links, link equity, orphan detection, breadcrumbs, navigation patterns, related-content blocks, broken-link hygiene |
+| `ai-crawler-access` | Real access of AI crawlers through CDN, WAF and bot protection — training, search index and user fetch, user-agent tests, edge policy, `Content-Signal`, reading crawl statistics; ships `check-ai-crawlers.sh` |
+| `crawl-efficiency` | By-product requests of rendering crawlers — framework data files, prefetching, service-worker precache; Nuxt templates; ships `count-crawler-requests.mjs` |
+| `webmcp-verification` | WebMCP for real visitors — API addresses, origin trial token, early registration, proof on the live site; ships `verify-webmcp.mjs` |
 | `url-structure` | Slug formatting, trailing-slash policy, depth/hierarchy, query parameters and faceted URLs, host canonicalization (apex vs www, HTTPS), 301 strategy and chains, multi-locale URL patterns, migration playbook |
 
 If new skill directories are present that are not in this list, include them automatically.
@@ -75,6 +78,18 @@ Two rules while checking:
 - Redirects use 301 where permanent, 302 only when truly temporary
 - Trailing-slash policy consistent
 - Canonical tag present and matches the rendered URL
+
+### AI crawlers and agents
+
+- Policy decided per purpose: training, search index, user fetch
+- Live `robots.txt` compared with the one in the repository
+- If a deployed URL is known: access tested with crawler user agents, not derived from `robots.txt`
+- Framework data files not referenced in the HTML, sent with `noindex`, not disallowed
+- Links prefetch on interaction; service worker does not install itself for visitors without input
+- Main content in the HTML without JavaScript
+- WebMCP, if present: token for the canonical origin, not expired; tools verified without flags
+
+For a pure outside view of a live site, use the `ai-crawler-auditor` agent instead of repeating its steps here.
 
 ### Meta and structured data
 
@@ -165,6 +180,7 @@ Output a structured report in this format:
 | Category | Status | High | Medium | Low |
 |----------|--------|------|--------|-----|
 | Crawl/Index | ⚠️ Issues found | 1 | 2 | 0 |
+| AI crawlers + agents | ⚠️ Issues found | 1 | 1 | 0 |
 | Meta + Structured Data | ⚠️ Issues found | 0 | 2 | 1 |
 | Core Web Vitals | ⚠️ Issues found | 2 | 1 | 0 |
 | Hydration policy | ✅ Pass | 0 | 0 | 1 |

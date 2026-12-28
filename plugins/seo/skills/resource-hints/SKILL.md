@@ -152,6 +152,8 @@ Low-priority fetch of a resource the user will probably need soon (next page, ho
 - **Low priority** — runs only when the network is idle. Won't compete with current-page resources.
 - **`as="document"`** for full-page prefetches.
 - **For SPA routers**, framework-level prefetching (Next's `<Link prefetch>`, Nuxt's auto-prefetch) is usually better than hand-rolled `<link rel="prefetch">`.
+- **Prefer interaction over visibility.** Many link components prefetch every link that becomes visible. Crawlers that execute JavaScript then load the data of all linked pages. Prefetching on hover or focus keeps most of the gain for people; see `crawl-efficiency`.
+- **Check for automatic hints.** Some build tools write a `prefetch` for every lazily imported chunk. Remove those that load on demand.
 - **Don't prefetch from heavy pages.** A homepage prefetching every linked sub-page on initial load wastes mobile bandwidth.
 - **Honor data-saver / `prefers-reduced-data`** if the project supports it.
 
@@ -372,7 +374,8 @@ Most CDNs (Cloudflare, Vercel, Netlify) accept these as response headers configu
 ### Module / SPA
 
 - [ ] `modulepreload` used for module entry, not every imported file.
-- [ ] Framework-level prefetching configured (Next/Nuxt/Astro defaults).
+- [ ] Framework-level prefetching set on purpose: on interaction, or on visibility for a few links with a high click rate.
+- [ ] No automatic `prefetch` for every lazy chunk.
 - [ ] Speculation Rules only on high-confidence flows, with appropriate `eagerness`.
 
 ### Ordering

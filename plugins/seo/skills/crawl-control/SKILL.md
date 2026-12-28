@@ -1,5 +1,5 @@
 ---
-description: Authoring and auditing robots.txt and sitemap.xml — syntax, per-bot directives (Googlebot, Bingbot, GPTBot, Google-Extended, ClaudeBot, PerplexityBot, CCBot), AI-crawler policy, sitemap formats (URL, image, video, news, sitemap index), hreflang in sitemaps, lastmod hygiene, host/protocol rules, common conflicts (disallow + canonical, noindex in sitemap), validation tools, CI checks, per-page-type recipes, and a complete validation checklist. Use when writing or auditing robots.txt and sitemaps, or deciding an AI-crawler policy.
+description: Authoring and auditing robots.txt and sitemap.xml — syntax, per-bot directives (Googlebot, Bingbot, GPTBot, Google-Extended, ClaudeBot, PerplexityBot, CCBot), AI-crawler policy, Content-Signal, sitemap formats (URL, image, video, news, sitemap index), hreflang in sitemaps, lastmod hygiene, host/protocol rules, common conflicts (disallow + canonical, noindex in sitemap), validation tools, CI checks, per-page-type recipes, and a complete validation checklist. Use when writing or auditing robots.txt and sitemaps, or deciding an AI-crawler policy.
 ---
 
 # robots.txt and sitemap.xml — crawl control and discovery
@@ -22,6 +22,7 @@ Critical distinctions:
 - `robots.txt` does **not** control indexing. It controls fetching. A URL disallowed in `robots.txt` can still appear in search results without a snippet if other sites link to it. Use `<meta name="robots" content="noindex">` or the `X-Robots-Tag` HTTP header to control indexing — see **`meta-tags`** for the meta side.
 - `sitemap.xml` is a **hint**, not a guarantee. Listing a URL does not force indexing.
 - Sitemaps must list **only canonical, indexable URLs** that return HTTP 200. The canonical tag itself is in **`meta-tags`**; canonical URL design (trailing slash, host, parameters) is in **`url-structure`**.
+- `robots.txt` does **not** open anything. A CDN or WAF can answer an allowed crawler with 403, and some CDNs add their own rules to the live file. Audit the live file, and test real access with **`ai-crawler-access`**.
 - `robots.txt` lives at the **protocol+host root** (`https://example.com/robots.txt`). One per host. Subdomains and HTTP vs HTTPS each need their own.
 
 ---
@@ -30,7 +31,7 @@ Critical distinctions:
 
 Full rules and examples: [`references/robots-txt.md`](references/robots-txt.md). Read it when the task touches this area.
 
-Covers: 2.1 Location and discovery; 2.2 Syntax; 2.3 Minimum recommended `robots.txt`; 2.4 Common patterns; 2.5 Per-bot recipes; 2.6 `robots.txt` gotchas.
+Covers: 2.1 Location and discovery; 2.2 Syntax; 2.3 Minimum recommended `robots.txt`; 2.4 Common patterns; 2.5 Per-bot recipes and `Content-Signal`; 2.6 `robots.txt` gotchas.
 
 ---
 
@@ -198,6 +199,8 @@ Wire these into the post-deploy job.
 - ❌ `robots.txt` returning 5xx for more than a few minutes (Google interprets persistent error as block-everything).
 - ❌ `Disallow: /` shipped to production from a staging template.
 - ❌ Disallowing CSS or JS — breaks Google's render and Core Web Vitals scoring.
+- ❌ Disallowing framework data files (`_payload.json`, `/_next/data/`) — search engines need them to render, and a blocked file never shows its `noindex` header. Send `X-Robots-Tag: noindex`; see `crawl-efficiency`.
+- ❌ Treating `Allow` as proof of access — the edge can still block.
 - ❌ Using `robots.txt` to deindex — it controls crawling, not indexing. Use `noindex` meta or `X-Robots-Tag`.
 - ❌ `noindex:` directive in `robots.txt` — unsupported since 2019.
 - ❌ Listing `noindex` URLs in the sitemap — contradictory signal.
@@ -233,7 +236,9 @@ Use when auditing existing files. Score each item; report findings with severity
 - [ ] Lives at `https://<host>/robots.txt`, returns 200, `Content-Type: text/plain`.
 - [ ] No `Disallow: /` in production.
 - [ ] CSS, JS, image directories are crawlable.
-- [ ] AI-bot policy matches the team's declared policy (allow / partial / block).
+- [ ] AI-bot policy matches the team's declared policy (allow / partial / block), per purpose: training, search index, user fetch.
+- [ ] The live file equals the one in the repository, or the additions by the CDN are intended.
+- [ ] `Content-Signal`, if present, agrees with the bot groups.
 - [ ] Link-preview bots not blocked.
 - [ ] At least one absolute `Sitemap:` line.
 - [ ] No `noindex:` directive (unsupported).
@@ -262,6 +267,7 @@ Use when auditing existing files. Score each item; report findings with severity
 ### CI / deployment
 
 - [ ] Smoke test fails the deploy if production `robots.txt` disallows everything.
+- [ ] Smoke test requests one page with the AI user agents the policy allows.
 - [ ] Smoke test verifies `sitemap.xml` returns 200 with > 0 URLs.
 - [ ] Smoke test samples sitemap URLs for 200 status and absence of `noindex`.
 - [ ] Sitemap regenerated on every content change.
@@ -292,7 +298,7 @@ When asked to **validate** existing files, return:
 ## Summary
 - robots.txt: <fetched status, size, group count, sitemap declarations>
 - sitemap.xml: <fetched status, format, URL count, lastmod sample>
-- AI-bot policy: <Allow all | Partial | Block all | Undeclared>
+- AI-bot policy: <Allow all | Partial | Block all | Undeclared>, access tested: <yes, see ai-crawler-access | no>
 - Conflicts found: <count>
 - Overall: <PASS | NEEDS WORK | FAIL>
 

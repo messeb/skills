@@ -136,6 +136,45 @@ Skills and an audit agent for Go CLI tools and backend services — idiomatic Go
 
 ---
 
+### `seo`
+
+Skills and two audit agents for SEO, GEO (Generative Engine Optimization) and Lighthouse-driven page quality, including the question whether AI crawlers and browser agents really reach a site. Three skills ship scripts that test a live site.
+
+#### Installation
+
+```bash
+/plugin install seo@messeb
+```
+
+#### Agents
+
+| Agent | Description |
+| ------- | ------------- |
+| `seo` | Audits a codebase against all skills of the plugin and reports findings with severity and fixes |
+| `ai-crawler-auditor` | Audits a live site from the outside: access for AI crawlers, by-product requests, content in the HTML, WebMCP tools for normal visitors |
+
+#### Skills
+
+| Category | Skill | Description |
+| ---------- | ------- | ------------- |
+| AI | `geo-content` | Articles that AI answer engines can read and cite: access, direct answers, citable facts, E-E-A-T, schema, checklist |
+| AI | `ai-crawler-access` | What CDN and bot protection really let through, per purpose (training, search index, user fetch); ships `check-ai-crawlers.sh` |
+| AI | `webmcp-verification` | WebMCP live for visitors: API addresses, origin trial token, proof without flags; ships `verify-webmcp.mjs` |
+| Crawling | `crawl-control` | `robots.txt`, `Content-Signal` and `sitemap.xml` |
+| Crawling | `crawl-efficiency` | By-product requests of rendering crawlers: data files, prefetching, service-worker precache, with Nuxt templates; ships `count-crawler-requests.mjs` |
+| Crawling | `url-structure` | Slugs, trailing slashes, parameters, host canonicalization, redirects, multi-locale patterns |
+| Crawling | `internal-linking` | Site architecture, anchor texts, orphan detection, breadcrumbs |
+| Page | `meta-tags` | Complete `<head>` for search, social previews and AI crawlers |
+| Page | `seo-page-structure` | Semantic HTML, landmarks, heading hierarchy, page skeletons |
+| Page | `structured-data-jsonld` | JSON-LD recipes per type, `@graph` patterns, mismatch prevention |
+| Page | `html5-microdata` | Structured data as Microdata attributes |
+| Performance | `core-web-vitals` | LCP, INP and CLS rules, budgets, Lighthouse CI |
+| Performance | `image-optimization` | Formats, responsive images, priorities, alt texts |
+| Performance | `resource-hints` | preconnect, preload, prefetch, fetchpriority, Speculation Rules |
+| Performance | `third-party-scripts` | Analytics, tag managers and widgets without blocking the page |
+
+---
+
 ### `product-discovery`
 
 Skills and a guiding agent for product discovery and requirements elicitation — collaborative domain modeling, user research, stakeholder alignment, and validation at scale. Every skill asks for the idea, problem, and scope it needs, then produces a filled Markdown template.

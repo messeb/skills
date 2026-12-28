@@ -4,6 +4,24 @@ All notable changes to this project will be documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.8.0] - 2026-12-28
+
+### Added
+
+- `seo:ai-crawler-access` — what CDN and bot protection let through, separate from what `robots.txt` allows: training, search index and user fetch, patterns of blocked user agents, Cloudflare policies, limits of user-agent tests, requests versus citations. Ships `scripts/check-ai-crawlers.sh`
+- `seo:crawl-efficiency` — by-product requests of crawlers that execute JavaScript: framework data files, prefetching of visible links, service worker that precaches the site for every visitor. Ships `scripts/count-crawler-requests.mjs` and `references/nuxt.md` with tested templates
+- `seo:webmcp-verification` — WebMCP for real visitors: API addresses per browser version, origin trial token, early registration, judging validator and agent reports. Ships `scripts/verify-webmcp.mjs`; building the tools stays in `ai-ready-website:webmcp`
+- `ai-crawler-auditor` agent in the `seo` plugin — audits a live site from the outside
+- `README.md` — section for the `seo` plugin, which was missing
+
+### Changed
+
+- `seo:geo-content` — new section on access, content without JavaScript, machine files and measuring; `llms.txt` is described as an aid for agents, not as a way to be cited
+- `seo:crawl-control` — `Content-Signal`, live file versus repository, data files, `Claude-SearchBot` and `Claude-User`; `ClaudeBot` is listed for training only
+- `seo:resource-hints`, `seo:meta-tags` — prefetch on interaction; tags and `robots.txt` do not open a page the CDN blocks
+- `seo` agent — checks for AI crawlers and agents
+- `seo` plugin: 1.3.0
+
 ## [1.7.0] - 2026-12-19
 
 ### Added

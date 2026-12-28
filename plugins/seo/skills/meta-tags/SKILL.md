@@ -407,7 +407,7 @@ LLM and AI-search crawlers are partially out of band from the standard `robots` 
 - **Meta tags** (per-bot, page-level) — covered here.
 - **`robots.txt`** (per-bot, site-wide), with the per-bot reference table and the three policy levels — see **`crawl-control`** (AI bot recipes section). Proposal files such as `/.well-known/ai.txt` or `llms.txt` are not standards and are not enforced by crawlers; if a site ships one, keep it consistent with `robots.txt`.
 
-Use both layers. Meta tags travel with cached HTML; `robots.txt` enforces at the crawler level.
+Use both layers. Meta tags travel with cached HTML; `robots.txt` asks at the crawler level. Neither is enforced, and neither opens a page that the CDN blocks: test the real access with **`ai-crawler-access`**.
 
 ### Per-bot meta tags
 

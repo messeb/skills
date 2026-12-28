@@ -86,7 +86,7 @@ Plugin, skill and agent names are kebab-case. Cross-references between skills us
 | `frontend-developer` | `frontend-developer` | 18 | Frontend development: Vue, Nuxt (incl. DDD patterns), Astro, Vite, performance, a11y, testing |
 | `go-developer` | `go-developer` | 9 | Go CLI and backend service development |
 | `python-ai-developer` | `python-ai-developer` | 18 | Python AI applications: uv, FastAPI, LLM clients, OCR, ML, OR, containers, notebooks |
-| `seo` | `seo` | 12 | SEO, GEO and Lighthouse-driven page quality |
+| `seo` | `seo`, `ai-crawler-auditor` | 15 | SEO, GEO, AI crawler access and Lighthouse-driven page quality; ships check scripts for live sites |
 | `product-discovery` | `product-discovery` | 39 | Product discovery, requirements elicitation, collaborative domain modeling |
 | `growth-hacking` | `growth-hacking` | 24 | Growth strategy, experiment process, AARRR funnel, legal and ethical limits |
 | `content-author` | `content-author` | 6 | Readable text in English and German: readability indices, plain language, revision |
